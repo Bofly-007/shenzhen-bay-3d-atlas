@@ -1,0 +1,45 @@
+{
+  "sources": 5545,
+  "coverage": {
+    "覆盖": 5523,
+    "部分重合": 19,
+    "低覆盖待查": 3
+  },
+  "records": 5585,
+  "heights": {
+    "无对照高度": 5202,
+    "同口径待确认": 370,
+    "高差待核": 13
+  },
+  "anonymous_high": 240,
+  "road_flags": 10,
+  "bounds": [
+    -2750,
+    -1230,
+    5800,
+    3100
+  ],
+  "grid_m": 2,
+  "clearance_m": 18,
+  "min_core_m2": 64,
+  "pixels": 9255375,
+  "open_pixels": 2155474,
+  "candidates": 409,
+  "types": {
+    "疑似硬地": 47,
+    "混合或样本不足": 103,
+    "植被": 190,
+    "疑似裸土": 19,
+    "遮挡或中性": 50
+  },
+  "date": "2026-10-07T03:12:01Z",
+  "credit": "Contains modified Copernicus Sentinel data (2026).",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_49QGE_20261007_0_L2A",
+  "groups": [
+    "遮挡或中性",
+    "疑似硬地",
+    "疑似裸土",
+    "植被",
+    "水体"
+  ]
+}

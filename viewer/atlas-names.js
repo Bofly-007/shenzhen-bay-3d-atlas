@@ -103,10 +103,12 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
     const towardEye=foreground?camera.getWorldDirection(look()).negate():null;
     const mobile=w<700,far=(camera.right-camera.left)/camera.zoom>3000;
     const areaLimits={'hq-green':10,'hq-green-south':8,'hq-c-green':9,'hq-luen':10,'hq-luen-courts':8};
-    const quota=Math.min(areaLimits[current]||44,mobile?(far?9:18):(far?22:44));
+    const quota=Math.min(areaLimits[current]||44,mobile?(far?5:14):(far?16:span>800?25:38));
     const items=[],seen=new Set();let used=0;
     blocks.length=0;
     if(toggle.checked&&!document.body.classList.contains('clean')){
+      const marker=document.getElementById('parcelLocation');
+      if(marker&&!marker.hidden&&marker.textContent)blocks.push(marker.getBoundingClientRect());
       for(const overlay of ui){
         if(overlay.hidden)continue;
         const b=overlay.getBoundingClientRect();

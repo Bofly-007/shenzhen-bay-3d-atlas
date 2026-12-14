@@ -1,0 +1,17 @@
+{
+  "culture_road_before_m2": 3126.26,
+  "culture_road_after_m2": 0.0,
+  "street_trees": 271,
+  "roof_beds": 70,
+  "cover_m": 243.4,
+  "piers_checked": 6,
+  "courtyard_waterbed_m2": 317.4,
+  "new_surface_m2": 2118.9,
+  "screened": 2759,
+  "street_overlaps": 4,
+  "inventory_pending": 2536,
+  "road_components": 42,
+  "isolated_projections": 28,
+  "marking_faces": 88742,
+  "mark_tiles": 8
+}

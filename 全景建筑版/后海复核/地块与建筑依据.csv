@@ -1,0 +1,22 @@
+﻿编号,名称,顶高m,处理,依据,参考位置,模型组
+B2821,深圳保利剧院,35.8,金属曲面、低区玻璃门厅、挑檐与东侧附翼,航片参考，构件估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.933946,22.519399&level=19&basemap=satellite",Landmarks/Poly Theatre
+B2804,保利剧院北侧 · 商业街区,25.0,浅色分区屋面、两道采光带、店面、道路上方架空,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.933233,22.520102&level=19&basemap=satellite",Landmarks/Houhai shopping terraces/East
+B2813,保利剧院西北侧 · 商业街区,30.0,弧形露台、屋面庭园、圆形采光亭及橱窗,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.930621,22.520167&level=19&basemap=satellite",Landmarks/Houhai shopping terraces/West
+B2770,西侧商业街区 · 东平台,6.0,低层基座、露台庭院及跨街连廊接点,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.931468,22.520196&level=19&basemap=satellite",Landmarks/Houhai shopping terraces/Court east
+B2771,西侧商业街区 · 西平台,6.0,低层基座、弧形平台及庭院,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.930305,22.520385&level=19&basemap=satellite",Landmarks/Houhai shopping terraces/Court west
+B2540,阳光金融大厦,150.0,暖色密格玻璃、圆角层带和围合式屋面机房,航片参考，构件估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.938745,22.523086&level=19&basemap=satellite",Buildings/Sunshine quarter/Sunshine
+B2874,阳光金融大厦东侧 · 办公楼,119.0,深色玻璃、竖框和设备屋面,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939750,22.523430&level=19&basemap=satellite",Buildings/Sunshine quarter/East
+B0483,阳光金融大厦北侧 · 低层建筑,5,浅色低屋面、退界格栅与采光窗,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.938710,22.523666&level=19&basemap=satellite",Buildings/Sunshine quarter/North
+B2808,阳光金融大厦东侧 · 临街楼,27.0,低区入口、分层外墙和机房,航片参考，构件估绘，名称按方位暂定,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939684,22.522879&level=19&basemap=satellite",Buildings/Sunshine quarter/Front
+I0610,乐信大厦北侧街坊 · 西北楼,18.4,按方位暂称，开窗、层数、设备与入口为示意,参照航片屋面与退台估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939125,22.519712&level=19&basemap=satellite",Buildings/Lexin north/I0610
+I0611,乐信大厦北侧街坊 · 东北楼,21.6,按方位暂称，开窗、层数、设备与入口为示意,参照航片屋面与退台估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939125,22.519712&level=19&basemap=satellite",Buildings/Lexin north/I0611
+I0612,乐信大厦北侧街坊 · 西南楼,16.8,按方位暂称，开窗、层数、设备与入口为示意,参照航片屋面与退台估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939125,22.519712&level=19&basemap=satellite",Buildings/Lexin north/I0612
+I0613,乐信大厦北侧街坊 · 东南楼,18.4,按方位暂称，开窗、层数、设备与入口为示意,参照航片屋面与退台估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939125,22.519712&level=19&basemap=satellite",Buildings/Lexin north/I0613
+I0614,中金大厦,150.0,深色幕墙、转角、设备顶与入口按照片比例示意,按影像估绘，楼名对应关系待项目资料确认,"https://www.arcgis.com/home/webmap/viewer.html?center=113.940019,22.520350&level=19&basemap=satellite | city-poi-evidence.json.gz / 02bfb4f01f3a868895ca076a",Buildings/Lexin north/I0614
+Q014,历史候选点,,乐信北侧可辨四栋低层楼和邻近施工场地。位置与高度估绘，名称按方位暂定。,影像时点，日期待核,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939805,22.519640&level=19&basemap=satellite",Landscape/Houhai courtyards
+Q039,历史候选点,,可辨临时屋面和庭院。保留落客空间，影像有高楼遮挡，未确认新塔楼。,影像时点，日期待核,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939027,22.522317&level=19&basemap=satellite",Landscape/Houhai courtyards
+Q110,历史候选点,,既有低层部件保留。临建与施工场地按影像时点示意，当前进度待核。,影像时点，日期待核,"https://www.arcgis.com/home/webmap/viewer.html?center=113.940622,22.523665&level=19&basemap=satellite",Landscape/Houhai courtyards
+Q322,历史候选点,,乐信与万象城之间保留通道和绿化。高楼遮挡，铺地及树位为示意。,影像时点，日期待核,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939319,22.518850&level=19&basemap=satellite",Landscape/Houhai courtyards
+Park,文化广场步桥,,桥头与步道三角面衔接,坡度和构造估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.940758,22.516640&level=19&basemap=satellite",Landmarks/Shenzhen Bay MixC/Elevated promenade
+West,万象城西连桥,,两端与商业楼接合,构造估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.939854,22.517260&level=19&basemap=satellite",Landmarks/Shenzhen Bay MixC/Elevated promenade
+Shopping,商业街区连廊,,连接西平台和东侧商业楼,线路与标高估绘,"https://www.arcgis.com/home/webmap/viewer.html?center=113.932094,22.520395&level=19&basemap=satellite",Landmarks/Houhai shopping terraces/Covered walk

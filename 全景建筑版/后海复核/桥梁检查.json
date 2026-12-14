@@ -1,0 +1,58 @@
+{
+  "park_join": {
+    "end": [
+      [
+        -555.1847729871504,
+        -322.8129699017387,
+        3.5696484380355544
+      ],
+      [
+        -554.8152270128496,
+        -319.98703009826124,
+        3.5118262262772117
+      ]
+    ],
+    "max_error_m": 8e-05,
+    "old_gap_m": 4.54
+  },
+  "park": {
+    "length_m": 132.41,
+    "min_model_clearance_m": 4.97,
+    "max_slope": 0.112,
+    "piers": 5,
+    "end_height_m": 3.54
+  },
+  "west": {
+    "length_m": 54.61,
+    "min_model_clearance_m": 6.63,
+    "max_slope": 0,
+    "piers": 2,
+    "end_height_m": 8.35
+  },
+  "shopping": {
+    "length_m": 93.54,
+    "min_model_clearance_m": 6.8,
+    "max_slope": 0.0981,
+    "piers": 3,
+    "end_height_m": 8.52
+  },
+  "inventory": 5590,
+  "revised": [
+    "B2821",
+    "B2804",
+    "B2813",
+    "B2770",
+    "B2771",
+    "B2540",
+    "B2874",
+    "B0483",
+    "B2808"
+  ],
+  "added": [
+    "I0610",
+    "I0611",
+    "I0612",
+    "I0613",
+    "I0614"
+  ]
+}

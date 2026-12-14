@@ -223,6 +223,9 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
   const projectCodes=new Set(['B0823','B0825','B0826','B2749','B2544','B2769','B2768','H0101','H0300','H0301','H0302','H0310','H0311']);
   const angles={B0825:[-.23,.34,1],B0826:[.20,.34,1],B0823:[-.63,.69,1],B2749:[-.62,.32,1],
     B2544:[-.58,.30,1],B2769:[.65,.29,1],B2768:[.65,.46,1],H0101:[.14,.25,1],H0310:[.4,.29,1],H0311:[-.45,.29,1]};
+  angles.B0477=[.74,.27,-1];
+  angles.B2912=[.48,.21,1];
+  angles.I0614=[1,.18,-.57];
   for(const row of rows){
     const full=row[1]?.trim();if(!full)continue;
     const n=nodeFor(row);let e=n&&byNode.get(n);

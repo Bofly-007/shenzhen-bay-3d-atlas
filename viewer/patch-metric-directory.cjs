@@ -109,6 +109,7 @@ function patchMetricDirectory(page){
   if(!page.includes(newConcept))page=replaceOnce(page,oldConcept,newConcept);
   page=page.replace('概念补全体量<input id="showconcept" type="checkbox" checked>',
                     '示意建筑（无项目依据）<input id="showconcept" type="checkbox">');
-  return patchAtlasShadows(page,replaceOnce);
+  page=patchAtlasShadows(page,replaceOnce);
+  return require('./patch-atlas2.cjs')(page,replaceOnce);
 }
 module.exports={patchMetricDirectory};

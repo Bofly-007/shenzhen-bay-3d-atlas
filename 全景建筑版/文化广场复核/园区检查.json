@@ -1,0 +1,15 @@
+{
+  "trees": 166,
+  "openings": 9,
+  "pond_m2": 1250.5,
+  "paths_m2": 17001.1,
+  "site_road_overlap_m2": 0.0,
+  "nodes": 18,
+  "meshes": 16,
+  "triangles": 193233,
+  "bytes": 8368156,
+  "north_top_m": 43.0,
+  "south_top_m": 30.8,
+  "unchanged_external_primitives": 5824,
+  "bridge_end_max_error_m": 0.00066
+}
