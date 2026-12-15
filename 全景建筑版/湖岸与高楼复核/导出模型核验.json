@@ -1,0 +1,19 @@
+{
+  "triangles": 2845494,
+  "landing_gaps_m": [
+    1.8e-05,
+    0.0,
+    3e-06,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "track_building_m2": 0.0,
+  "track_lane_m2": 0.0,
+  "remaining_unnamed": {
+    "80": 225,
+    "100": 82,
+    "150": 3,
+    "200": 0
+  }
+}

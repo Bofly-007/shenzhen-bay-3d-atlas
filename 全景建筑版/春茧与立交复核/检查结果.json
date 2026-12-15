@@ -1,0 +1,79 @@
+{
+  "roof": {
+    "roof_top_m": 48.3,
+    "diamonds": 1933,
+    "roof_plan_m2": 60155.87,
+    "opening_m2": 22105.21,
+    "skylights": [
+      [
+        -286,
+        206,
+        25.8,
+        34
+      ],
+      [
+        -182,
+        192,
+        34.1,
+        37.6
+      ]
+    ],
+    "throat": [
+      -105.1,
+      179.4
+    ]
+  },
+  "arena": {
+    "track_lanes": 8,
+    "lane_width_m": 1.22,
+    "straight_m": 84.39,
+    "kerb_radius_m": 36.5,
+    "first_lane_m": 400.001,
+    "football_m": [
+      105,
+      68
+    ],
+    "training_m": [
+      30.6,
+      15
+    ],
+    "bowl_rows": 24,
+    "aisles": 28,
+    "model_exits": 14,
+    "outer_seating_top_m": 24.28,
+    "min_roof_clearance_m": 16.76,
+    "track_beyond_opening_m2": 0.0
+  },
+  "grounds": {
+    "trees": 318,
+    "planted_m2": 20130.9,
+    "promenade_m2": 18087.6,
+    "lake_m2": 6962.1,
+    "road_m2": 0.0,
+    "paving_m2": 0.0,
+    "protected_m2": 0.0,
+    "buildings_m2": 0.0,
+    "water_intrusion_m2": 0.0
+  },
+  "geometry": {
+    "nodes": 27,
+    "meshes": 22,
+    "triangles": 146778,
+    "bytes": 8257724
+  },
+  "roads": {
+    "deck_triangles": 1034,
+    "previous_linear_rgba": [
+      0.4019777798321958,
+      0.4620769996544071,
+      0.467783796112159,
+      1.0
+    ],
+    "shared_linear_rgba": [
+      0.386429433787049,
+      0.4072402119017367,
+      0.39157247774972326,
+      1.0
+    ]
+  }
+}

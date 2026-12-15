@@ -1,0 +1,47 @@
+{
+  "fairways": {
+    "grounds_m2": 466725,
+    "fairways_m2": 158640,
+    "bunker_groups": 33,
+    "putting_m2": 7366,
+    "trees": 2162,
+    "replaced_trees": 506,
+    "paths_m2": 12858,
+    "paths_over_water_or_road_m2": 0.0
+  },
+  "wave": {
+    "code": "H0101",
+    "source": "https://buro-os.com/projects/shenzhen-wave",
+    "supports": 4,
+    "evidence": "按深圳潮方案与航片估绘错动层片、穹顶格网和圆形屋面。架空层西侧为网格漏斗，东侧为金属支撑和弧形坡面。柱数、断面、背面落位与坡度为示意，竣工细节待核。"
+  },
+  "infill": {
+    "added": 36251,
+    "low_canopies": 12153,
+    "by_zone": {
+      "华侨城": 10869,
+      "深超总与白石洲": 5651,
+      "后海与高新区": 2881,
+      "东部与滨海": 9531,
+      "大沙河两岸": 2636,
+      "南山西部": 4683
+    },
+    "conflicts": {
+      "buildings": 0,
+      "roads": 0,
+      "water": 0,
+      "paths_and_sports": 0
+    }
+  },
+  "mapped": {
+    "草地": 157,
+    "林地": 215,
+    "湿地": 11
+  },
+  "geometry": {
+    "nodes": 21,
+    "meshes": 15,
+    "triangles": 1042383,
+    "bytes": 25980724
+  }
+}

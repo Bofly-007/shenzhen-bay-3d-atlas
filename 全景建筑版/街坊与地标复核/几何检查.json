@@ -1,0 +1,104 @@
+{
+  "axis_trees": 310,
+  "coast_trees": 919,
+  "terrace_trees": 26,
+  "shore_cycle_m2": 9072,
+  "cycle_road_m2": 0.0,
+  "cycle_water_m2": 0.0,
+  "courtyard_trees": 460,
+  "clearance": {
+    "P0005": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0140": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0615": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0616": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0617": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0618": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0619": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "B0480": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "B0486": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "G0029": {
+      "buildings_m2": 0,
+      "roads_m2": 11.757
+    },
+    "B0482": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "B0484": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "I0620": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    },
+    "B0472": {
+      "buildings_m2": 0,
+      "roads_m2": 0.0
+    }
+  },
+  "yuehai_trees": 2097,
+  "canghai_trees": 575,
+  "groups": {
+    "怡化金融科技大厦": 1,
+    "沧海校区": 19,
+    "滨海大道北侧": 7,
+    "粤海校区": 58,
+    "腾讯滨海大厦": 5,
+    "软件产业基地": 21
+  },
+  "tile": {
+    "nodes": 284,
+    "meshes": 187,
+    "triangles": 607887,
+    "bytes": 34688940
+  },
+  "inventory": 5596,
+  "named": 758,
+  "reviewed": 22,
+  "tops": {
+    "Buildings/Bay neighbourhoods/I0615": 81.0,
+    "Buildings/Bay neighbourhoods/I0616": 87.0,
+    "Buildings/Bay neighbourhoods/I0617": 90.0,
+    "Buildings/Bay neighbourhoods/I0618": 90.0,
+    "Buildings/Bay neighbourhoods/I0619": 84.0,
+    "Buildings/Bay neighbourhoods/B0480": 72.0,
+    "Buildings/Bay neighbourhoods/B0486": 72.0,
+    "Buildings/Bay neighbourhoods/G0029": 78.0,
+    "Buildings/Bay neighbourhoods/B0482": 21.0,
+    "Buildings/Bay neighbourhoods/B0484": 18.0,
+    "Buildings/Bay neighbourhoods/I0620": 19.200000762939453,
+    "Buildings/Bay neighbourhoods/B0472": 21.002681732177734,
+    "Landmarks/Tencent Seafront Towers/North tower": 195.0,
+    "Landmarks/Tencent Seafront Towers/South tower": 246.0,
+    "Projects/Eastern headquarters/Shenzhen Bay Financial Center B": 394.3999938964844,
+    "Projects/OPPO Headquarters": 199.75
+  }
+}

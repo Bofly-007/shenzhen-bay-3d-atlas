@@ -1,0 +1,42 @@
+{
+  "loop": {
+    "loop_components": 1,
+    "link_count": 8,
+    "bridge_ends": 6,
+    "max_gap_m": 1e-05,
+    "track_water_m2": 0.0,
+    "path_road_m2": 0.0,
+    "spur_track_m2": 0.0,
+    "loop_area_m2": 9195.34
+  },
+  "park": {
+    "paths_m2": 61384,
+    "old_water_m2": 1396.9,
+    "old_running_overlay_m2": 2095.9,
+    "path_road_water_track_m2": 0.0,
+    "trees": 1022,
+    "shrubs": 901,
+    "cleared_trees": 74,
+    "planted_belts_m2": 152870,
+    "open_lawns_m2": 18469,
+    "new_crowns_on_paths": 0
+  },
+  "coast": {
+    "lawn_m2": 17960,
+    "fan_m2": 8676,
+    "arcs": 7,
+    "arc_m2": 1255,
+    "bridge_m": 212.2,
+    "walk_m2": 13517,
+    "trees": 814,
+    "cleared_trees": 50,
+    "groves_m2": 124727,
+    "ground_conflict_m2": 0.0
+  },
+  "geometry": {
+    "nodes": 17,
+    "meshes": 13,
+    "triangles": 223078,
+    "bytes": 13023620
+  }
+}

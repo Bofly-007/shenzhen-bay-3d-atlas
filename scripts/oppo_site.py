@@ -21,9 +21,9 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
         x,y,z=p;return cx+x*co-y*si,cy+x*si+y*co,z
     def face(b,p):b.face([world(q) for q in p])
     def send(b,g,m):b.send(s,GROUP+g,'OPS / '+m)
-    for n,c,m,r in [('Office glass','#4089B2',.32,.31),('Blue fins','#376D88',.25,.36),
-            ('Panel shade','#497F9A',.27,.36),('Curved slab','#A3B8BB',.18,.49),
-            ('Steel','#B9C6C4',.25,.46),('Atrium glass','#45697A',.21,.41),
+    for n,c,m,r in [('Office glass','#638fa6',.32,.31),('Blue fins','#7397a4',.25,.36),
+            ('Panel shade','#4f8199',.27,.36),('Curved slab','#d3dbd7',.18,.49),
+            ('Steel','#B9C6C4',.25,.46),('Atrium glass','#426579',.21,.41),
             ('Podium glass','#628390',.16,.43),('Soffit','#899DA0',.13,.55),
             ('Terrace paving','#CCD0BC',.09,.69),('Planting','#7E9779',.02,.80)]:
         s.mat('OPS / '+n,c,m,r)
@@ -36,8 +36,8 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
     for name,x,y,rx,ry,rot,h,leanx,leany,z0 in masses:
         a=math.radians(rot);cs,sn=math.cos(a),math.sin(a)
         body=[Parts(),Parts()];floor,vertical,trim=Parts(),Parts(),Parts()
-        radial=[(0,.59),(.065,.72),(.145,.91),(.26,1.0),(.49,1.055),
-                (.67,1.042),(.77,.988),(.84,.91),(.9,.77),(.945,.62),
+        radial=[(0,.76),(.065,.865),(.145,.958),(.26,1.01),(.49,1.045),
+                (.67,1.025),(.77,1.007),(.84,.965),(.9,.87),(.945,.69),
                 (.976,.43),(.989,.285),(.998,.11),(1,0)]
         def point(t,u,offset=0):
             q=interp(radial,t);az=u*T
@@ -47,10 +47,11 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
             if ridges and t>.72:
                 # Keep a long crest on the elliptical roofs visible in the
                 # aerial. The upper skin closes to a short ridge, not a point.
-                dx+=rx*.34*((t-.72)/.28)**2*ux
+                dx+=rx*.175*((t-.72)/.28)**2*ux
             shift=t**2*(2-t)
+            dx+=rx*.102*math.sin(math.pi*t)*math.sin(az*2+1.5*t)
             shape=max(0,(t-.67)/.33)
-            leanroof=-(.22*dx+.13*dy)*math.sin(shape*math.pi) if name.startswith('Central') else .12*dx*math.sin(shape*math.pi)
+            leanroof=-(.395*dx+.15*dy)*math.sin(shape*math.pi) if name.startswith('Central') else .21*dx*math.sin(shape*math.pi)
             return (x+dx*cs-dy*sn+leanx*shift, y+dx*sn+dy*cs+leany*shift,
                     z0+(h-z0)*t+leanroof)
         levels=sorted(set([i/34 for i in range(34)]+[t for t,_ in radial]))
@@ -59,9 +60,9 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
                 u,w=i/n,(i+1)/n
                 pts=[point(t,u),point(t,w),point(v,w)]
                 if v<1 or ridges:pts.append(point(v,u))
-                face(body[1 if i%26 in (9,10,11,12) else 0],pts)
+                face(body[1 if i%23 in (9,10,11,12) else 0],pts)
         for z in range(int(z0)+2,math.ceil(h-2.6),4):
-            t=(z-z0)/(h-z0); v=(z+.24-z0)/(h-z0)
+            t=(z-z0)/(h-z0); v=(z+.48-z0)/(h-z0)
             for i in range(n):
                 u,w=i/n,(i+1)/n
                 face(floor,[point(t,u,.16),point(t,w,.16),point(v,w,.16),point(v,u,.16)])
@@ -70,7 +71,7 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
             for t,v in zip(levels[:-2],levels[1:-1]):
                 # Glass modules use fine mullions, with a few stronger vertical
                 # edges at the junction of service glazing and office bays.
-                width=.0007 if i%9 else .0011
+                width=.00098 if i%7 else .0017
                 face(vertical,[point(t,u-width,.135),point(t,u+width,.135),
                               point(v,u+width,.135),point(v,u-width,.135)])
         for j in range(n):
@@ -86,7 +87,7 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
         for j in range(14):
             u=(j+.18)/14
             px,py,pz=point(0,u)
-            q=(x+(px-x)*.77,y+(py-y)*.77,6.1)
+            q=(x+(px-x)*.77,y+(py-y)*.77,3.1)
             s.rod(GROUP+name+'/Inclined lobby columns','OPS / Steel',world(q),world((px,py,pz-.02)),.28,6)
 
     # The construction photograph shows open podium levels below the curved
@@ -94,13 +95,13 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
     def terr(cx,cy,rx,ry,z,phase):
         band,deck,window=Parts(),Parts(),Parts()
         def p(t,k,h):
-            a=T*t;v=1+.08*math.cos(3*a+phase)+.042*math.sin(2*a-phase)
+            a=T*t;v=1+.143*math.cos(3*a+phase)+.085*math.sin(2*a-phase)
             return (cx+rx*k*v*math.cos(a),cy+ry*k*v*math.sin(a),z+h)
         for i in range(64):
             t,v=i/64,(i+1)/64
             face(band,[p(t,1,-.57),p(v,1,-.57),p(v,1,0),p(t,1,0)])
             face(deck,[p(t,1,0),p(v,1,0),(cx,cy,z)])
-            face(window,[p(t,.88,-3.05),p(v,.88,-3.05),p(v,.88,-.57),p(t,.88,-.57)])
+            face(window,[p(t,.91,-3.70),p(v,.91,-3.70),p(v,.91,-.57),p(t,.91,-.57)])
         send(band,'Shared terraced podium/Fascia','Curved slab')
         send(deck,'Shared terraced podium/Stepped roofs','Terrace paving')
         send(window,'Shared terraced podium/Setback glazing','Podium glass')
@@ -127,10 +128,10 @@ def build(s, *, masses=MASSES, origin=None, angle=12, pedestal=None, links=None,
             f,v=k/20,(k+1)/20
             for side in (-1,1):
                 def pp(t,z):
-                    d=5.5+2.1*math.cos(T*t)
+                    d=8.8+3.1*math.cos(T*t)
                     return xa+dx*t+side*nx*d,ya+dy*t+side*ny*d,z
                 lo,hi=16.5,h
                 face(wall,[pp(f,lo),pp(v,lo),pp(v,hi-12*math.sin(v*math.pi)),pp(f,hi-12*math.sin(f*math.pi))])
-                for z in range(23,int(h)-13,7):
+                for z in range(22,int(h)-13,4):
                     face(edge,[pp(f,z),pp(v,z),pp(v,z+.25),pp(f,z+.25)])
         send(wall,'Inset shared atria/Glazing','Atrium glass');send(edge,'Inset shared atria/Floors','Soffit')

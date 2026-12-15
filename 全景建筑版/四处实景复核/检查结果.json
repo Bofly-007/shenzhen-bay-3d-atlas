@@ -1,0 +1,163 @@
+{
+  "replaced_trim": {
+    "parts": 23,
+    "triangles": 2034
+  },
+  "wave": {
+    "works_m2": 33873,
+    "street_trees": 73,
+    "ground_conflict_m2": 0.0,
+    "sources": {
+      "H0101": "https://buro-os.com/projects/shenzhen-wave | https://www.szns.gov.cn/sz/tzgg/content/post_13009141.html | https://www.arcgis.com/home/webmap/viewer.html?center=113.9733,22.5257&level=19 | https://www.techweb.com.cn/it/2025-07-27/2963741.shtml | https://www.arcgis.com/home/webmap/viewer.html?center=113.974872,22.523878&level=19&basemap=satellite",
+      "B2769": "https://www.szns.gov.cn/sz/tzgg/content/post_13009141.html | https://www.techweb.com.cn/it/2025-07-27/2963741.shtml | https://www.skyscrapercenter.com/building/x/42730 | https://www.arcgis.com/home/webmap/viewer.html?center=113.9733,22.5257&level=19 | https://buro-os.com/projects/shenzhen-wave | https://www.arcgis.com/home/webmap/viewer.html?center=113.974257,22.525390&level=19&basemap=satellite",
+      "B2768": "https://www.szns.gov.cn/sz/tzgg/content/post_13009141.html | https://www.techweb.com.cn/it/2025-07-27/2963741.shtml | https://www.skyscrapercenter.com/building/x/42730 | https://www.arcgis.com/home/webmap/viewer.html?center=113.9733,22.5257&level=19 | https://buro-os.com/projects/shenzhen-wave | https://www.arcgis.com/home/webmap/viewer.html?center=113.974244,22.524608&level=19&basemap=satellite",
+      "H0550": "https://cube-architects.com/projects_1/329.html | https://www.arcgis.com/home/webmap/viewer.html?center=113.97615,22.52733&level=19 | https://www.arcgis.com/home/webmap/viewer.html?center=113.974308,22.526602&level=19&basemap=satellite",
+      "B2541": "https://dutenews.com/n/article/7291564 | https://www.skyscrapercenter.com/building/x/40542 | https://www.openstreetmap.org/way/1444045061 | https://www.arcgis.com/home/webmap/viewer.html?center=113.972535,22.524518&level=19&basemap=satellite",
+      "B3029": "https://dutenews.com/n/article/7291564 | https://www.skyscrapercenter.com/building/x/40542 | https://www.openstreetmap.org/way/1444045057 | https://www.arcgis.com/home/webmap/viewer.html?center=113.973162,22.524515&level=19&basemap=satellite",
+      "B2856": "https://dutenews.com/n/article/7291564 | https://www.skyscrapercenter.com/building/x/40542 | https://www.openstreetmap.org/way/1444045060 | https://www.arcgis.com/home/webmap/viewer.html?center=113.972486,22.523868&level=19&basemap=satellite",
+      "B2857": "https://dutenews.com/n/article/7291564 | https://www.skyscrapercenter.com/building/x/40542 | https://www.openstreetmap.org/way/1444045063 | https://www.arcgis.com/home/webmap/viewer.html?center=113.973211,22.523869&level=19&basemap=satellite",
+      "B2855": "https://dutenews.com/n/article/7291564 | https://www.openstreetmap.org/way/1444045062 | https://www.arcgis.com/home/webmap/viewer.html?center=113.972851,22.523642&level=19&basemap=satellite",
+      "B2858": "https://www.openstreetmap.org/way/1444045053 | https://dutenews.com/n/article/7291564 | https://www.arcgis.com/home/webmap/viewer.html?center=113.972848,22.524778&level=19&basemap=satellite",
+      "B1436": "https://www.openstreetmap.org/relation/19744150 | https://dutenews.com/n/article/7291564 | https://www.arcgis.com/home/webmap/viewer.html?center=113.972838,22.524218&level=19&basemap=satellite"
+    },
+    "stages": {
+      "B2541": 1,
+      "B3029": 1,
+      "B2856": 1,
+      "B2857": 1,
+      "B2855": 1,
+      "B2858": 1,
+      "B1436": 1,
+      "ZTE site works": 1,
+      "CEC approach": 1
+    }
+  },
+  "court": {
+    "tower_c_court": {
+      "corner_floors": 14,
+      "ground_trees": 37,
+      "court_m2": 3408.3,
+      "corner_path_overlap_m2": 0.0,
+      "gallery_m2": 295.46,
+      "road_m2": 0.0,
+      "neighbours_m2": 0,
+      "corner_top": 16.85
+    },
+    "sources": {
+      "H0310": "https://www.gooood.cn/tower-c-at-shenzhen-bay-super-headquarters-base-winning-proposal-by-zaha-hadid-architects.htm",
+      "H0311": "https://www.gooood.cn/tower-c-at-shenzhen-bay-super-headquarters-base-winning-proposal-by-zaha-hadid-architects.htm",
+      "H0410": "https://www.gooood.cn/tower-c-at-shenzhen-bay-super-headquarters-base-winning-proposal-by-zaha-hadid-architects.htm"
+    },
+    "stages": {}
+  },
+  "fields": {
+    "groups": {
+      "G0291": "Buildings/Spring field base map/G0291",
+      "G0333": "Buildings/Spring field base map/G0333",
+      "G0622": "Buildings/Spring field base map/G0622",
+      "G0625": "Buildings/Spring field base map/G0625",
+      "G0626": "Buildings/Spring field base map/G0626",
+      "G0639": "Buildings/Spring field base map/G0639",
+      "G0640": "Buildings/Spring field base map/G0640",
+      "G0665": "Buildings/Spring field base map/G0665",
+      "G1428": "Buildings/Spring field base map/G1428",
+      "I0621": "Buildings/Spring fields/I0621",
+      "I0622": "Buildings/Spring fields/I0622"
+    },
+    "sources": {
+      "G0291": "https://www.arcgis.com/home/webmap/viewer.html?center=113.943827,22.523633&level=19&basemap=satellite",
+      "G0333": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944746,22.523624&level=19&basemap=satellite",
+      "G0622": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944651,22.523467&level=19&basemap=satellite",
+      "G0625": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944307,22.523471&level=19&basemap=satellite",
+      "G0626": "https://www.arcgis.com/home/webmap/viewer.html?center=113.943233,22.523559&level=19&basemap=satellite",
+      "G0639": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944107,22.523627&level=19&basemap=satellite",
+      "G0640": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944042,22.523479&level=19&basemap=satellite",
+      "G0665": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944375,22.523628&level=19&basemap=satellite",
+      "G1428": "https://www.arcgis.com/home/webmap/viewer.html?center=113.943045,22.523588&level=19&basemap=satellite",
+      "B0609": "https://www.arcgis.com/home/webmap/viewer.html?center=113.944175,22.521896&level=19&basemap=satellite",
+      "B0610": "https://www.arcgis.com/home/webmap/viewer.html?center=113.943193,22.521916&level=19&basemap=satellite",
+      "I0621": "https://www.arcgis.com/home/webmap/viewer.html?center=113.945880,22.522901&level=19&basemap=satellite",
+      "I0622": "https://www.arcgis.com/home/webmap/viewer.html?center=113.943929,22.522843&level=19&basemap=satellite"
+    },
+    "field_audit": {
+      "road_m2": 0.0,
+      "existing_m2": 0.0,
+      "trees": 301
+    }
+  },
+  "aero": {
+    "west_aprons_m2": 1388.6,
+    "works_m2": 7022.9,
+    "west_roads_m2": 0.0,
+    "trees": 364,
+    "site_road_m2": 0.0,
+    "mapped_road_m2": 0.036,
+    "building_road_m2": 0.0,
+    "building_overlap_m2": 0,
+    "groups": {
+      "B0492": "Buildings/Aviation and R and D/B0492",
+      "B0493": "Buildings/Aviation and R and D/B0493",
+      "B0494": "Buildings/Aviation and R and D/B0494",
+      "B0496": "Buildings/Aviation and R and D/B0496",
+      "B0497": "Buildings/Aviation and R and D/B0497",
+      "B0631": "Buildings/Aviation and R and D/B0631",
+      "B0636": "Buildings/Aviation and R and D/B0636",
+      "B1946": "Buildings/Map inventory/B1946 航空航天大厦-2号楼",
+      "B2030": "Buildings/Aviation and R and D/B2030",
+      "B2266": "Buildings/Aviation and R and D/B2266",
+      "B2872": "Buildings/Aviation and R and D/B2872",
+      "B2873": "Buildings/Aviation and R and D/B2873",
+      "B2680": "Buildings/Aviation and R and D/B2680",
+      "B2039": "Buildings/Aviation and R and D/B2039",
+      "B1980": "Buildings/Aviation and R and D/B1980"
+    },
+    "heights": {
+      "B0492": 32,
+      "B0493": 36,
+      "B0494": 57,
+      "B0496": 81,
+      "B0497": 49,
+      "B0631": 34,
+      "B0636": 37
+    },
+    "names": {
+      "B0496": "三航科技大厦",
+      "B0497": "华中科技大学深圳产学研基地 · B座所在楼群",
+      "B2872": "湾区创新大厦 · 南塔",
+      "B2873": "湾区创新大厦 · 北塔"
+    },
+    "sources": {
+      "B0492": "https://www.openstreetmap.org/way/533466829 | https://www.arcgis.com/home/webmap/viewer.html?center=113.938398,22.530217&level=19&basemap=satellite",
+      "B0493": "https://www.openstreetmap.org/way/533466839 | https://www.arcgis.com/home/webmap/viewer.html?center=113.939553,22.530250&level=19&basemap=satellite",
+      "B0494": "https://www.openstreetmap.org/way/533466836 | https://www.arcgis.com/home/webmap/viewer.html?center=113.937310,22.530381&level=19&basemap=satellite",
+      "B0496": "https://www.openstreetmap.org/way/533466837 | https://www.arcgis.com/home/webmap/viewer.html?center=113.936950,22.530819&level=19&basemap=satellite",
+      "B0497": "https://www.openstreetmap.org/way/533466838 | https://www.arcgis.com/home/webmap/viewer.html?center=113.939040,22.531823&level=19&basemap=satellite",
+      "B0631": "https://www.openstreetmap.org/relation/3332993 | https://www.arcgis.com/home/webmap/viewer.html?center=113.940199,22.530986&level=19&basemap=satellite",
+      "B0636": "https://www.openstreetmap.org/way/220880942 | https://www.arcgis.com/home/webmap/viewer.html?center=113.940097,22.532043&level=19&basemap=satellite",
+      "B1946": "https://www.openstreetmap.org/way/533466835 | https://www.arcgis.com/home/webmap/viewer.html?center=113.936839,22.530165&level=19&basemap=satellite",
+      "B2030": "https://www.openstreetmap.org/way/533466834 | https://www.arcgis.com/home/webmap/viewer.html?center=113.936252,22.530241&level=19&basemap=satellite",
+      "B2266": "https://www.openstreetmap.org/way/533466830 | https://www.arcgis.com/home/webmap/viewer.html?center=113.936638,22.529480&level=19&basemap=satellite",
+      "B2872": "https://www.openstreetmap.org/way/1302660748 | https://www.arcgis.com/home/webmap/viewer.html?center=113.937854,22.530980&level=19&basemap=satellite",
+      "B2873": "https://www.openstreetmap.org/way/1302660749 | https://www.arcgis.com/home/webmap/viewer.html?center=113.938084,22.531657&level=19&basemap=satellite",
+      "B2680": "https://www.openstreetmap.org/way/533466833 | https://www.arcgis.com/home/webmap/viewer.html?center=113.935376,22.529489&level=19&basemap=satellite",
+      "B2039": "https://www.openstreetmap.org/way/533466832 | https://www.arcgis.com/home/webmap/viewer.html?center=113.935135,22.528927&level=19&basemap=satellite",
+      "B1980": "https://www.openstreetmap.org/way/533466831 | https://www.arcgis.com/home/webmap/viewer.html?center=113.934858,22.528472&level=19&basemap=satellite"
+    }
+  },
+  "increment": {
+    "nodes": 105,
+    "meshes": 62,
+    "triangles": 253935,
+    "bytes": 14923892
+  },
+  "inventory": 5598,
+  "named": 767,
+  "parts": {
+    "wave": 11,
+    "court": 3,
+    "fields": 13,
+    "aero": 15
+  },
+  "added": 2,
+  "changed": 40
+}

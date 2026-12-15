@@ -17,17 +17,17 @@ OLD_PARTS = set()
 # Base centres, long-axis bearings and individual lesser heights are estimates.
 ORIGIN = (1833.,1093.)
 MASSES = [
-    ('Central main peak',-11.,-4.,24.,16.,28.,199.75,0.,0.,19.7),
-    ('Left rear peak',-22.,32.,19.,13.,20.,169.2,0.,0.,16.8),
-    ('Right terrace tower',37.,-4.,14.,11.,22.,147.,0.,0.,19.4),
-    ('Inner rear shoulder',11.,-45.,19.,11.,40.,139.,0.,0.,17.2),
+    ('Central main peak',-11.,-4.,26.8,19.7,28.,199.75,5.8,2.1,19.7),
+    ('Left rear peak',-22.,32.,21.4,16.8,20.,169.2,-4.1,2.3,16.8),
+    ('Right terrace tower',37.,-4.,18.4,14.55,22.,147.,2.85,1.6,19.4),
+    ('Inner rear shoulder',11.,-45.,20.85,13.45,40.,139.,-3.6,3.7,17.2),
 ]
 
 
 def build(scene):
     shell(scene,masses=MASSES,origin=ORIGIN,angle=0,
           pedestal=[(-12.,9.,38.,45.),(25.,-24.,28.,40.),(5.,-4.,29.,23.)],
-          links=[(0,1,94.),(0,2,64.),(2,3,54.)],ridges=True)
+          links=[(0,1,139.),(0,2,78.),(2,3,88.),(0,3,113.)],ridges=True)
     # Ground inventory follows the low continuous public terraces. Courtyard
     # recesses in the massing are retained by the 3D geometry itself.
     pts=[]
@@ -46,4 +46,4 @@ def build(scene):
                  source=HEIGHT+' | '+DESIGN+' | '+AERIAL,
                  height_basis='CTBUH最高199.75米，其他三个分体最高点沿用影像估值',
                  roof='屋顶长轴与轮廓依施工影像估读',
-                 exterior='施工影像定位四组塔身，公共裙房和内凹连接空间依据获选设计。分栋标高与通廊深度为估值。')]
+                 exterior='施工影像定位四组塔身，四塔按照片修整宽度、塔冠和纵肋，裙房和内凹连接段按设计意图估绘。分栋标高与通廊深度为估值。')]

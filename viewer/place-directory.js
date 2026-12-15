@@ -207,6 +207,19 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     bounds.min.set(east-33,0,-north-33);bounds.max.set(east+33,row[5],-north+33);
     return bounds;
   }
+  if(byName('Talent lakeside')){
+    district('talent-lake','深圳人才公园 · 环湖全景',-682,-1080,161,-93,30);
+    for(const [id,name,title] of [
+        ['talent-star','Starlight bridge','人才星光桥'],
+        ['talent-twin','Double Curved Bridge','人才公园双曲桥'],
+        ['talent-boardwalk','South lake boardwalk','人才公园南岸栈道']]){
+      const bridge=byName(name);
+      if(bridge){
+        define(id,boxFor(bridge),look(1,.88,.44),1.36);
+        entry(title,id,bridge);focus[id]=bridge;searchAliases.push([title,id]);
+      }
+    }
+  }
   district('coastal-homes','蔚蓝海岸与文德福花园',-1975,-1210,-1190,-440,95);
   district('tencent-west','深圳大学南侧与腾讯滨海大厦西侧',-2270,560,-1600,1225,90);
   const fullGreen=rows.some(row=>row[0]==='H0410');
@@ -243,6 +256,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       define(e.key,bounds,look(-.55,.57,-1),1.26);
       focus[e.key]=n;
     }
+    if(/^人才公园北岸张拉篷/.test(full)&&row[0]!=='B0600'||/^B290[34]$/.test(row[0]))e.directoryOnly=true;
     const locations=anchors[row[0]]||[];
     if(locations.length===1)e.anchor=locations[0];
     if(locations.length>1){
@@ -287,6 +301,9 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       if(e.key.startsWith('building-')){
         const row=e.rows[0];
         selectRow(row);
+        // Keep the registered component suffix in the inspector: the short
+        // map label can refer to several distinct parts of the same address.
+        if(projectRows.has(row[0]))document.getElementById('metricTitle').textContent=e.name;
         if(e.anchor&&anchors[row[0]]?.length>1){
           define('index',addressBox(e.anchor,row),look(.30,.85,1),1.55);view('index',true);
           document.getElementById('metricTitle').textContent=e.name+'（共用建筑轮廓）';
@@ -303,7 +320,12 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     renderNames,
     selectCode(code){
       const e=byRow.get(code);
-      if(!e)return false;
+      if(!e){
+        // Unnamed parts can belong to a different display stage as well.
+        const node=ids.get(code);
+        if(node)showGroup(node);
+        return false;
+      }
       menu.value=e.key;menu.dispatchEvent(new Event('change'));return true;
     },
     focusMember(key,node){return Boolean(byView.get(key)?.nodes?.includes(node))},

@@ -8,6 +8,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+        with:
+          lfs: true
       - run: brew install xcodegen
       - run: sh ios/prepare-xcode.sh
       - name: Build for a physical iPhone

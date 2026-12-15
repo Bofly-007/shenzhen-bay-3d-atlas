@@ -1,0 +1,288 @@
+{
+  "campus": {
+    "ground_trees": 436,
+    "court_area_m2": 1174.1,
+    "parking_road_overlap_m2": 0.0,
+    "groups": {
+      "B1448": "Buildings/SZU infill/B1448",
+      "B1449": "Buildings/SZU infill/B1449",
+      "B1541": "Buildings/SZU infill/B1541",
+      "B1921": "Buildings/SZU infill/B1921",
+      "B1952": "Buildings/SZU infill/B1952",
+      "B1954": "Buildings/SZU infill/B1954",
+      "B2253": "Buildings/Map inventory/B2253 深圳大学(粤海校区)-物理与光电大楼",
+      "B2780": "Buildings/SZU infill/B2780",
+      "B2824": "Buildings/SZU infill/B2824",
+      "B2852": "Buildings/SZU infill/B2852",
+      "B2184": "Buildings/SZU infill/B2184",
+      "B2050": "Buildings/SZU infill/B2050",
+      "B0342": "Buildings/SZU infill/B0342",
+      "B0413": "Buildings/SZU infill/B0413",
+      "B1984": "Buildings/SZU infill/B1984",
+      "B1985": "Buildings/SZU infill/B1985",
+      "B2314": "Buildings/SZU infill/B2314",
+      "I0315": "Buildings/Tencent west/I0315",
+      "I0316": "Buildings/Tencent west/I0316",
+      "I0317": "Buildings/Tencent west/I0317",
+      "I0331": "Buildings/Tencent west/I0331",
+      "I0332": "Buildings/Tencent west/I0332",
+      "I0339": "Buildings/Tencent west/I0339",
+      "I0340": "Buildings/Tencent west/I0340",
+      "I0341": "Buildings/Tencent west/I0341",
+      "I0342": "Buildings/Tencent west/I0342"
+    },
+    "matched_building_parts": 17,
+    "amended_records": 97,
+    "podium_overlap_removed_m2": 4061.87,
+    "podium_overlap_remaining_m2": 0.0
+  },
+  "hq": {
+    "hq_towers": {
+      "I0104": {
+        "top": 129.45,
+        "road_m2": 0.0,
+        "neighbours_excluding_shared_podium_m2": 0
+      },
+      "H0301": {
+        "top": 249.3,
+        "road_m2": 0.0,
+        "neighbours_excluding_shared_podium_m2": 0
+      },
+      "P0004": {
+        "top": 499.0,
+        "road_m2": 0.0,
+        "neighbours_excluding_shared_podium_m2": 0
+      },
+      "H0310": {
+        "top": 400.0,
+        "road_m2": 0.0,
+        "neighbours_excluding_shared_podium_m2": 0
+      },
+      "H0311": {
+        "top": 336.0,
+        "road_m2": 0.0,
+        "neighbours_excluding_shared_podium_m2": 0
+      }
+    },
+    "hq_sources": {
+      "I0104": [
+        "https://www.sz.gov.cn/attachment/1/1743/1743384/12959255.pdf",
+        "https://c.m.163.com/news/a/L7EEMIJD0514ETGI.html"
+      ],
+      "H0301": [
+        "https://www.sz.gov.cn/attachment/1/1743/1743384/12959255.pdf",
+        "https://c.m.163.com/news/a/KEGNSQR20514ETGI.html"
+      ],
+      "P0004": [
+        "https://finance.sina.com.cn/stock/estate/integration/2024-06-25/doc-inazxpei4529263.shtml"
+      ],
+      "H0310": [
+        "https://www.gooood.cn/tower-c-at-shenzhen-bay-super-headquarters-base-winning-proposal-by-zaha-hadid-architects.htm"
+      ],
+      "H0311": [
+        "https://www.gooood.cn/tower-c-at-shenzhen-bay-super-headquarters-base-winning-proposal-by-zaha-hadid-architects.htm"
+      ]
+    }
+  },
+  "park": {
+    "heights": {
+      "B0740": 26.0,
+      "B0732": 9.5,
+      "B0741": 13.0
+    },
+    "groups": {
+      "B0740": "Buildings/Window park/B0740",
+      "B0732": "Buildings/Window park/B0732",
+      "B0741": "Buildings/Window park/B0741"
+    },
+    "names": {
+      "B0740": "世界之窗 · 环形剧场",
+      "B0732": "世界之窗 · 西侧椭圆顶馆",
+      "B0741": "世界之窗 · 西侧拱顶馆"
+    },
+    "sources": {
+      "B0740": "https://www.arcgis.com/home/webmap/viewer.html?center=113.969770,22.537878&level=19&basemap=satellite",
+      "B0732": "https://www.arcgis.com/home/webmap/viewer.html?center=113.967866,22.537377&level=19&basemap=satellite",
+      "B0741": "https://www.arcgis.com/home/webmap/viewer.html?center=113.968512,22.537904&level=19&basemap=satellite"
+    },
+    "canopies": 2877,
+    "canopy_counts": [
+      1767,
+      699,
+      207,
+      204
+    ],
+    "added_paths_m2": 6765,
+    "path_conflict_m2": 0.0,
+    "towers": 42,
+    "low_parts": 220,
+    "other_parts": 147
+  },
+  "city": {
+    "parts": 2795,
+    "districts": {
+      "南山西部": 996,
+      "后海与高新区": 420,
+      "大沙河两岸": 393,
+      "深超总与白石洲": 277,
+      "华侨城": 478,
+      "东部与滨海": 231
+    },
+    "families": {
+      "low": 1804,
+      "res": 621,
+      "public": 58,
+      "business": 312
+    },
+    "tall": 280,
+    "skipped": {
+      "small_or_elevated": 718,
+      "protected": 977,
+      "obstructed": 12,
+      "local": 978,
+      "no_cap": 48,
+      "uncertain_cap": 1,
+      "other": 67
+    }
+  },
+  "green": {
+    "road": 5,
+    "wall": 11,
+    "moved": [
+      [
+        -2425.6,
+        -165.7,
+        -2432.48,
+        -162.85
+      ],
+      [
+        -2463.3,
+        -183.8,
+        -2462.33,
+        -176.41
+      ],
+      [
+        -2062.3,
+        713.1,
+        -2050.6,
+        713.1
+      ],
+      [
+        -2092.2,
+        721.2,
+        -2098.9,
+        709.6
+      ],
+      [
+        -2122.1,
+        729.3,
+        -2126.9,
+        717.71
+      ],
+      [
+        -2169.8,
+        741.9,
+        -2174.93,
+        729.52
+      ],
+      [
+        -2229.9,
+        756.9,
+        -2237.09,
+        761.05
+      ],
+      [
+        33.0,
+        2865.8,
+        28.76,
+        2868.25
+      ],
+      [
+        32.8,
+        2882.2,
+        27.9,
+        2882.2
+      ],
+      [
+        215.8,
+        2859.8,
+        182.33,
+        2868.77
+      ],
+      [
+        219.6,
+        2875.7,
+        187.59,
+        2888.96
+      ],
+      [
+        191.0,
+        2896.6,
+        190.17,
+        2899.69
+      ],
+      [
+        175.3,
+        2901.3,
+        174.88,
+        2904.47
+      ],
+      [
+        2055.1,
+        1190.6,
+        2052.65,
+        1186.36
+      ],
+      [
+        2054.5,
+        1221.6,
+        2040.74,
+        1225.29
+      ],
+      [
+        2053.9,
+        1252.6,
+        2057.1,
+        1252.6
+      ]
+    ],
+    "added": 19826,
+    "category": {
+      "wood": 11338,
+      "grass": 3104,
+      "wetland": 1461,
+      "garden": 1709,
+      "verge": 2214
+    },
+    "districts": {
+      "华侨城": 5224,
+      "南山西部": 2064,
+      "大沙河两岸": 4826,
+      "后海与高新区": 1209,
+      "东部与滨海": 5406,
+      "深超总与白石洲": 1097
+    },
+    "conflicts": {
+      "roads": 0,
+      "water": 0,
+      "building": 0,
+      "pedestrian_and_sports": 0
+    }
+  },
+  "increment": {
+    "nodes": 578,
+    "meshes": 325,
+    "triangles": 1244303,
+    "bytes": 51577056
+  },
+  "inventory": 5596,
+  "named": 761,
+  "parts_updated": {
+    "campus": 97,
+    "hq": 5,
+    "park": 412,
+    "city": 2795
+  },
+  "changed": 3309,
+  "retained": 2287
+}

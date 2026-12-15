@@ -30,6 +30,10 @@ module.exports=function patch2(page,replaceOnce){
       .replace(/<style id="atlas2Style">[\s\S]*?<\/style>/,()=>style)
       .replace(/<div id="atlas2Controls">[\s\S]*?<\/span><\/div>/,()=>ui);
   }
+  // Ground-level Wave views need a tighter frame than the city presets.
+  const minimum='["towerbase","index","ctowerentry"].includes(D)?60:200';
+  const plaza='["review-waveNorth","review-wavePlaza","review-waveEast"].includes(D)?54:'+minimum;
+  if(!page.includes(plaza))page=replaceOnce(page,minimum,plaza);
   const phone='D==="all"&&De<.8&&(ie=He(1,1.55,.038).normalize(),de=1.04);';
   const anchor='D==="bay"&&De<.8&&(j=z(';
   if(!page.includes(phone))page=replaceOnce(page,anchor,phone+anchor);
