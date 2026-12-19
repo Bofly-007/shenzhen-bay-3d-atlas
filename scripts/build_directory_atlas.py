@@ -126,8 +126,11 @@ def combine(base, tile, replacements, replace_paths=None):
                 binout.extend(bytes(-len(binout)%4));start=row.get('byteOffset',0);row['byteOffset']=len(binout)
                 binout.extend(blob[start:start+row['byteLength']])
             elif key=='materials':
-                tex=row['pbrMetallicRoughness'].get('baseColorTexture')
-                if tex:tex['index']=item('textures',tex['index'])
+                for fields,names in ((row,('normalTexture','occlusionTexture','emissiveTexture')),
+                        (row.get('pbrMetallicRoughness',{}),('baseColorTexture','metallicRoughnessTexture'))):
+                    for name in names:
+                        tex=fields.get(name)
+                        if tex:tex['index']=item('textures',tex['index'])
             elif key=='textures':
                 row['source']=item('images',row['source'])
                 if 'sampler'in row:row['sampler']=item('samplers',row['sampler'])

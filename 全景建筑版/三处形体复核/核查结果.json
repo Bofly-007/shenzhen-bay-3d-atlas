@@ -1,0 +1,60 @@
+{
+  "tower_c": {
+    "road_overlap": 0.0,
+    "adjacent_buildings_m2": 0,
+    "west_wall_height_range": [
+      7.04,
+      27.58
+    ],
+    "west_lobby_entry_route_overlap_m2": 0.0,
+    "west_lobby_clearance_at_2155_885_m": 19.3
+  },
+  "oppo": {
+    "pairs": [
+      {
+        "peaks_m": [
+          199.75,
+          169.2
+        ],
+        "saddle_m": 153
+      },
+      {
+        "peaks_m": [
+          147.0,
+          139.0
+        ],
+        "saddle_m": 113
+      }
+    ],
+    "overhang_road_m2": 0.0,
+    "neighbour_m2": 0,
+    "walk_overlap_m2": 0.0035
+  },
+  "oct_school": {
+    "trees": 609,
+    "tree_overlap_m2": 0.0,
+    "lanes": 8,
+    "sports_road_m2": 0.0
+  },
+  "tile": {
+    "nodes": 55,
+    "meshes": 41,
+    "triangles": 331070,
+    "bytes": 19783784
+  },
+  "heights_m": {
+    "B0713": 23.7,
+    "B0714": 20.4,
+    "B0715": 28.2,
+    "B0716": 27.8,
+    "OC101": 49.2,
+    "OC102": 49.2,
+    "OC103": 13.8,
+    "OC104": 8.9,
+    "H0311": 336.0,
+    "H0310": 400.0,
+    "H0410": 16.85,
+    "I0140": 199.75
+  },
+  "inventory": 5661
+}

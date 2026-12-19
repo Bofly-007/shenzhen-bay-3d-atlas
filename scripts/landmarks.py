@@ -49,18 +49,14 @@ def tower(s):
         return (1+2*t)*(1-t)**2*r+t*(1-t)**2*(b-a)*tang[i]+t*t*(3-2*t)*q+t*t*(t-1)*(b-a)*tang[i+1]
     def point(a,z,r):
         return cx+r*math.cos(a),cy+r*math.sin(a),z
-    entrance_axes=(-math.pi*.39,math.pi*.60)
-    def entry(a):
-        return max(max(0,1-abs(math.atan2(math.sin(a-c),math.cos(a-c)))/.46) for c in entrance_axes)
     def setback(a,z):
-        base=max(0,1-z/22)
         crown=max(0,min(1,(z-289)/36))*max(0,min(1,(392.5-z)/14))
-        return min(outer(z)*.22,.83+base*(1.75+.63*(1-math.cos(28*a))+2.1*entry(a))+crown*(.32+.28*(1-math.cos(28*a))))
+        return min(outer(z)*.22,.83+crown*(.32+.28*(1-math.cos(28*a))))
     def pane(a,z,delta=0):
         return point(a,z,max(0,outer(z)-setback(a,z)+delta))
 
     for name,col,metal,rough in [
-        ("Office glass","#618294",.22,.30),("Portal glass","#3E6575",.17,.28),
+        ("Office glass","#618294",.22,.30),
         ("Crown facets","#698698",.24,.26),("Crown facets shadow","#536F83",.21,.30),
         ("Silver folded steel","#D6DADA",.51,.31),("Silver seam","#93A6AD",.33,.47),
         ("Window joint","#597484",.20,.46),("Vent recess","#3C5563",.12,.62),
@@ -72,30 +68,30 @@ def tower(s):
         proj["doubleSided"]=False
         proj["pbrMetallicRoughness"]["baseColorFactor"][3]=.65 if suffix=="Crown facets" else .75
 
-    shell,portal,crown1,crown2=Parts(),Parts(),Parts(),Parts()
+    shell,crown1,crown2=Parts(),Parts(),Parts()
     levels=sorted(set([0.15,4.5,8,14,22,28,42,60,80,105,125,145,165,175,188,
                        207,220,230,244,254,270,286,299,309,322,330,338,350,357,366,
                        372,378,384,388.5,391.2,392.5]+heights[1:]))
     for iz,(z,zz) in enumerate(zip(levels,levels[1:])):
+        if z<42: continue
         for i in range(112):
             a,b=.5*i*pitch,.5*(i+1)*pitch
             t=[pane(a,z),pane(b,z),pane(b,zz),pane(a,zz)]
             if zz==392.5: t=t[:3]
-            if z<22: portal.face(t)
-            elif z<330: shell.face(t)
+            if z<330: shell.face(t)
             else:
                 if len(t)==3: crown1.face(t)
                 else:
                     shade=crown2 if i%4==iz%2 else crown1
                     shade.face([t[0],t[1],t[2]])
                     crown1.face([t[0],t[2],t[3]])
-    for p,g,m in [(shell,"Office curtain wall","Office glass"),(portal,"Inset lobby glazing","Portal glass"),
+    for p,g,m in [(shell,"Office curtain wall","Office glass"),
                   (crown1,"Glass lantern","Crown facets"),(crown2,"Glass lantern","Crown facets shadow")]:
         p.send(s,TOWER+g,"CRT / "+m)
 
     # Silver fins have convex faces and a real projected depth. A narrow
     # section may finish in a single node, but never continues past the apex.
-    primary,opening,crown=Parts(),Parts(),Parts()
+    primary,crown=Parts(),Parts()
     def width(z):
         return min(.53+.18*max(0,1-z/65),.037*outer(z))
     def blade(p,za,zb,aa,ab,scale=1):
@@ -112,16 +108,11 @@ def tower(s):
                 p.face(face)
     for i in range(n):
         a=i*pitch
-        blade(primary,28.6,297,a,a)
+        blade(primary,42,297,a,a)
         if i%2==0:
-            blade(opening,.25,1.2,a,a,1.34)
-            for d in (-1,1):
-                blade(opening,1.2,14.6,a,a+d*pitch,1.02)
             blade(crown,297,341,a,a)
         else:
-            blade(opening,14.6,28.6,a,a,.98)
             for d in (-1,1):
-                blade(opening,14.6,28.6,a,a+d*pitch,.91)
                 blade(crown,297,341,a,a+d*pitch,.85)
     for i in range(28):
         a=i*pitch*2
@@ -130,44 +121,11 @@ def tower(s):
             for d in (-1,1):
                 blade(crown,za,zb,hub,hub+d*pitch,.84)
         blade(crown,380,392.5,a,a,.92)
-    for p,g in [(primary,"56 uninterrupted shaft columns"),(opening,"28 base piers and forked portals"),(crown,"Crown structural diamonds")]:
+    for p,g in [(primary,"56 uninterrupted shaft columns"),(crown,"Crown structural diamonds")]:
         p.send(s,TOWER+g,"CRT / Silver folded steel")
 
-    # Construction photographs 77079 and 77080 show faceted glass between
-    # low chevrons, a shared foot and projecting canopies only at entrances.
-    s.mat("CRT / Entry metal","#AAAFA9",.36,.52)
-    s.mat("CRT / Entry glass","#91ABB0",.15,.32)
-    s.mat("CRT / Door glass","#365965",.19,.32)
-    s.mat("CRT / Foot stone","#C2C3B9",.09,.63)
-    plates,glazing,thresholds=Parts(),Parts(),Parts()
-    for i in range(28):
-        a=2*pitch*i
-        def node(off,rad,z): return point(a+off*pitch,z,rad)
-        foot=[node(u,r,z) for u,r,z in [(-.23,33.45,.16),(.23,33.45,.16),(.25,35.05,.16),(-.25,35.05,.16)]]
-        s.prism(TOWER+"Individual pier shoes","CRT / Foot stone",[(x,y) for x,y,_ in foot],.16,.43)
-        for j in (-1,1):
-            ts=[node(j*u,rad,z) for u,rad,z in [(0,34.4,.45),(.11,34.7,3.2),(.37,34.46,7.2),(.59,33.83,9.3)]]
-            for p,q in zip(ts,ts[1:]):
-                s.rod(TOWER+"Pier metal shoulders","CRT / Entry metal",p,q,.20,6)
-        if not any(abs(math.atan2(math.sin(a-v),math.cos(a-v)))<.39 for v in entrance_axes):
-            continue
-        for j in (-1,1):
-            u=2*j
-            p=node(0,33.3,5.1);tip=node(j,38.8,6.95)
-            back=node(j,30.5,6.45); edge=node(u,37.5,5.9)
-            glazing.face([node(0,37.5,5.9),tip,back,node(0,30.5,5.95)])
-            s.rod(TOWER+"Folded entry awning","CRT / Entry metal",p,tip,.16,6)
-            s.rod(TOWER+"Folded entry awning","CRT / Entry metal",tip,node(0,37.5,5.9),.14,6)
-        for j in range(-2,2):
-            u=j*.5;v=(j+1)*.5;r=30.45
-            door=[node(u,r,.48),node(v,r,.48),node(v,r,3.6),node(u,r,3.6)]
-            plates.face(door)
-            s.rod(TOWER+"Lobby doors and transoms","CRT / Entry metal",door[0],door[3],.07,5)
-            s.rod(TOWER+"Lobby doors and transoms","CRT / Entry metal",door[3],door[2],.075,5)
-        thresholds.face([node(-1.05,29.8,.47),node(1.05,29.8,.47),node(1.05,35.95,.47),node(-1.05,35.95,.47)])
-    glazing.send(s,TOWER+"Entrance glass awnings","CRT / Entry glass")
-    plates.send(s,TOWER+"Inset entrance doors","CRT / Door glass")
-    thresholds.send(s,TOWER+"Lobby thresholds","CRT / Foot stone")
+    from resources_base import build_base
+    build_base(s, TOWER, outer, point, width)
     joints,service=Parts(),Parts()
     def ring(z,h,p):
         for i in range(n):
@@ -175,7 +133,7 @@ def tower(s):
             p.face([pane(a,z,.06),pane(b,z,.06),pane(b,z+h,.06),pane(a,z+h,.06)])
     for k in range(68):
         z=11.5+k*4.62
-        ring(z,.12 if z>23 else .18,joints)
+        if z>=42: ring(z,.12,joints)
     # The dark service-floor stripes are visible in the waterfront elevation.
     for mid in (115.5,246):
         for dz in (0,.85,1.7,2.55):
@@ -184,6 +142,7 @@ def tower(s):
         a=(i+.5)*pitch
         for z,zz in zip(levels,levels[1:]):
             if zz>330: break
+            if z<42: continue
             off=.042/max(1,outer(z)); off2=.042/max(1,outer(zz))
             joints.face([pane(a-off,z,.065),pane(a+off,z,.065),pane(a+off2,zz,.065),pane(a-off2,zz,.065)])
     joints.send(s,TOWER+"Recessed glazing joints","CRT / Window joint")

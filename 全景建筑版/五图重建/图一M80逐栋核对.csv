@@ -1,0 +1,7 @@
+﻿编号,楼名或方位,沿用高度m,高度依据,模型处理 · 局部构件均估绘,新增三角面,新增网格最高点m,来源
+I0110,M80 公寓 T1,75.0,奥雷·舍人事务所公布的该栋建筑高度,保留公寓双翼底脚，西翼低屋面避让东翼。重做阳台挑板、内凹层、退台花园与屋顶格栅。,14064,75.0,"https://buro-os.com/projects/houhai-hybrid-campus | https://www.arcgis.com/home/webmap/viewer.html?center=113.9383,22.5163&level=19"
+I0111,M80 深圳居舍酒店 T2,75.0,奥雷·舍人事务所公布的该栋建筑高度,保留酒店主体及南端低层花园连接段。重做客房幕墙分格、南侧花园露台和顶层围护。,8110,75.0,"https://buro-os.com/projects/houhai-hybrid-campus | https://www.arcgis.com/home/webmap/viewer.html?center=113.9383,22.5163&level=19"
+I0112,M80 办公楼 T3,95.0,奥雷·舍人事务所公布的该栋建筑高度,保留办公楼斜交两翼与高低差，按两翼分别处理设备层、幕墙折角、遮阳和屋面通道。,12458,95.0,"https://buro-os.com/projects/houhai-hybrid-campus | https://www.arcgis.com/home/webmap/viewer.html?center=113.9383,22.5163&level=19"
+I0100,深圳融美术馆,53.0,Büro Ole Scheeren 公开 T4 三段屋面标高,保留五亭悬挂管幕和中央天井。修整三处花岛、天井栏杆及高低亭屋顶机房。,5130,53.0,"https://buro-os.com/projects/rong-museum-of-art | https://www.szns.gov.cn/xxgk/qzfxxgkml/tpxw/content/post_12702021.html | https://buro-os.com/projects/houhai-hybrid-campus | https://www.arcgis.com/home/webmap/viewer.html?center=113.9383,22.5163&level=19"
+B1446,后海 M80 东侧低层平台,9.0,地图层数按楼层高度换算,按地图折线重做东侧平台，避让公寓及酒店落地部分。雨棚、檐线和花池为估绘，正式用途待核。,5418,9.0,"https://buro-os.com/projects/houhai-hybrid-campus | https://www.arcgis.com/home/webmap/viewer.html?center=113.9383,22.5163&level=19"
+P0007,抖音深圳第二总部（泛视频类科技研发总部）,100.0,公开设计高度约 100 米,保留三地块、架空步道与银白色分栋。分别重做内收花园屋面和八道退台栏杆。,11836,100.0,https://wb.sznews.com/MB/content/202601/07/content_3417406.html | https://m.163.com/dy/article/L7TMC9CT0514ETGI.html

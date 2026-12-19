@@ -1,0 +1,40 @@
+{
+  "programme": "http://sz.people.com.cn/n2/2021/1123/c202846-35017556.html",
+  "reference": "https://www.arcgis.com/home/webmap/viewer.html?center=113.9722,22.5291&level=18&basemap=satellite",
+  "interpretation": "Inferred routes, elevations, crossings, outdoor classroom and conservatory placement.",
+  "trees": {
+    "previous": 560,
+    "retained": 524,
+    "conflicts": 36
+  },
+  "geometry": {
+    "nodes": 18,
+    "meshes": 12,
+    "triangles": 24863,
+    "bytes": 1650164
+  },
+  "verification": {
+    "connected_at_2mm": 1,
+    "crossings": 8,
+    "control_gap_m": {
+      "创新中心南路": 0.0,
+      "创新中心中路": 0.0,
+      "创新中心北路": 0.0,
+      "C 塔花园步廊": 0.0,
+      "京东南入口": 0.0,
+      "京东中入口": 0.0,
+      "京东北入口": 0.0,
+      "东侧庭院": 0.0,
+      "温室门廊": 0.0,
+      "生态教室": 0.0,
+      "白石路南侧公交站": 0.0,
+      "白石路北侧步行道": 0.0,
+      "东侧南步行道": 0.0,
+      "东侧北步行道": 0.0
+    },
+    "walk_road_m2": 0.0,
+    "walk_water_m2": 0.0,
+    "regional_roof_overlap_m2": 0.0,
+    "stage_and_glass_overlap_m2": 0.0
+  }
+}

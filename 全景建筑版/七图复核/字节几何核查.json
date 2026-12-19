@@ -1,0 +1,17 @@
+{
+  "nodes": 8,
+  "meshes": 5,
+  "triangles": 45228,
+  "bytes": 2509136,
+  "highest_m": {
+    "Landmarks/Lakefront skyline/ByteDance Houhai Center/Entrance": 8.2,
+    "Landmarks/Lakefront skyline/ByteDance Houhai Center/Office floors": 146.3,
+    "Landmarks/Lakefront skyline/ByteDance Houhai Center/Sky terraces": 53.87,
+    "Landmarks/Lakefront skyline/ByteDance Houhai Center/Mechanical roof": 157.8,
+    "Landmarks/Lakefront skyline/ByteDance Houhai Center/B2612 Garden podium": 28.43
+  },
+  "old_podium_triangles": 133,
+  "old_tower_group": "Landmarks/Lakefront skyline/ByteDance Houhai Center",
+  "source_floor_count": 32,
+  "highest_occupied_floor_m": 141.9
+}

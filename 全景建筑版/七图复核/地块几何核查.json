@@ -1,0 +1,13 @@
+{
+  "road_area_m2": 1819.09,
+  "road_building_overlap_m2": 0.0,
+  "road_bed_overlap_m2": 0.0,
+  "trees": 21,
+  "western_link_m": 33.54,
+  "loop_ends_on_road": 2,
+  "old_triangles": {
+    "MixC Pale stone": 46,
+    "MixC Shop glass": 32
+  },
+  "tower_top_m": 119.3499984741211
+}

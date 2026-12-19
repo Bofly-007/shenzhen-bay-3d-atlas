@@ -1,0 +1,98 @@
+{
+  "tower_c": {
+    "road_overlap": 0.0,
+    "adjacent_buildings_m2": 0,
+    "west_wall_height_range": [
+      8.12,
+      28.45
+    ],
+    "west_lobby_entry_route_overlap_m2": 0.0,
+    "west_lobby_clearance_at_2155_885_m": 17.2
+  },
+  "oppo": {
+    "pairs": [
+      {
+        "peaks_m": [
+          199.75,
+          169.2
+        ],
+        "saddle_m": 153
+      },
+      {
+        "peaks_m": [
+          147.0,
+          139.0
+        ],
+        "saddle_m": 113
+      }
+    ],
+    "overhang_road_m2": 0.0,
+    "neighbour_m2": 0,
+    "walk_overlap_m2": 0.0035
+  },
+  "schools": {
+    "old_road_distance_m": [
+      1.1,
+      3.39
+    ],
+    "west_road_distance_m": 6.75,
+    "east_road_distance_m": 8.57,
+    "trees": 282,
+    "building_overlap_m2": 0.0
+  },
+  "homes": {
+    "plots_trees": [
+      460,
+      460,
+      293
+    ],
+    "blocks": 45
+  },
+  "forecourts": {
+    "temporary_roof_rows": 10,
+    "trees": [
+      189,
+      211
+    ]
+  },
+  "banks": {
+    "median_trees": 20,
+    "building_overlap_m2": 0.0,
+    "joined_endpoints": 4,
+    "garden_trees": 292,
+    "moved_intersection_trees": 5
+  },
+  "tile": {
+    "nodes": 171,
+    "meshes": 131,
+    "triangles": 661419,
+    "bytes": 38694516
+  },
+  "geometry_tops_m": {
+    "B2797": 23.18,
+    "B2798": 23.18,
+    "B2799": 23.18,
+    "B2800": 23.18,
+    "B2801": 23.18,
+    "B2802": 23.18,
+    "B0623": 20.3,
+    "B0621": 30.1,
+    "B0620": 8.2,
+    "B0708": 23.5,
+    "H0311": 336.0,
+    "H0310": 400.0,
+    "H0410": 16.85,
+    "B3021": 393.0,
+    "B2861": 80.17,
+    "B2862": 80.17,
+    "B2445": 108.97,
+    "B2446": 108.97,
+    "B3018": 304.3,
+    "B2748": 180.0,
+    "B1502": 15.15,
+    "B1503": 15.15,
+    "H0400": 72.06,
+    "I0140": 199.75
+  },
+  "updated_notes": 82
+}

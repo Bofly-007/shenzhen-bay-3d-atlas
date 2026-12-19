@@ -1,0 +1,19 @@
+{
+  "rebuilt": 59,
+  "low_detail": 30,
+  "retained_and_refined": 6,
+  "catalogue_floors": 6,
+  "geometry": {
+    "nodes": 333,
+    "meshes": 234,
+    "triangles": 115305,
+    "bytes": 7393512
+  },
+  "batched_faces_replaced": {
+    "generic": 4678,
+    "low": 390,
+    "detail": 7579
+  },
+  "original_subtrees": 33,
+  "ids_and_footprints_unchanged": true
+}

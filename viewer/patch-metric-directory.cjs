@@ -20,6 +20,7 @@ function patchMetricDirectory(page){
     if(first<0||input.indexOf(needle,first+needle.length)>=0)throw Error('Unrecognized metric viewer anchor: '+needle);
     return input.slice(0,first)+next+input.slice(first+needle.length);
   }
+  const upgraded=page.includes('id="atlas2Controls" role="group"');
   const source=['atlas-names.js','place-directory.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')).join('\n');
   const script='<script id="building-directory-source">\n'+source+'\n</script>';
   const existing=/<script id="building-directory-source">[\s\S]*?<\/script>/;
@@ -71,6 +72,7 @@ function patchMetricDirectory(page){
   else page=replaceOnce(page,'</head>',style+'\n</head>');
   // Each anchor is unique to the supplied metric bundle. The installed
   // directory and style remain editable and can be refreshed from this viewer.
+  if(!upgraded){
   const render='directory.renderNames(D,j,n,We,K,Qe,P?.visible)';
   if(!page.includes(render)){
     const start=page.indexOf('for(let Ce of ee){let Se=Ce.a.clone().project(n)');
@@ -109,7 +111,13 @@ function patchMetricDirectory(page){
   if(!page.includes(newConcept))page=replaceOnce(page,oldConcept,newConcept);
   page=page.replace('概念补全体量<input id="showconcept" type="checkbox" checked>',
                     '示意建筑（无项目依据）<input id="showconcept" type="checkbox">');
+  }
   page=patchAtlasShadows(page,replaceOnce);
-  return require('./patch-atlas2.cjs')(page,replaceOnce);
+  page=require('./patch-atlas2.cjs')(page,replaceOnce);
+  const mark=fs.readFileSync(path.join(__dirname,'../design/icons/atlas.svg')).toString('base64');
+  const icon='<link id="atlas-icon" rel="icon" href="data:image/svg+xml;base64,'+mark+'">';
+  if(page.includes('id="atlas-icon"'))page=page.replace(/<link id="atlas-icon"[^>]+>/,()=>icon);
+  else page=replaceOnce(page,'</head>',icon+'\n</head>');
+  return require('./patch-render.cjs')(page);
 }
 module.exports={patchMetricDirectory};

@@ -1,5 +1,5 @@
 /* Populate the offline catalogue from the same named features as the scene. */
-function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,pins,spec,focus,boxFor,define,look,view,selectRow,solo,showGroup,searchAliases}) {
+function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,pins,spec,focus,boxFor,define,look,view,selectRow,extra,scene,clear,searchAliases}) {
   const collation=new Intl.Collator('zh-CN-u-co-pinyin',{numeric:true,sensitivity:'base'});
   // First representative character of each Mandarin pinyin initial in ICU collation order.
   const initials=Array.from('ABCDEFGHJKLMNOPQRSTWXYZ');
@@ -58,8 +58,10 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     '深超总 A 塔':'Shenzhen Bay Tower A','深湾金融中心 B 塔':'Shenzhen Bay Financial Center B',
     '大疆智能航空系统全球总部':'DJI Global Headquarters'
   };
+  const rowsById=new Map(rows.map(row=>[row[0],row]));
   function nodeFor(row){
     const name=row[1].trim();
+    if(extra.sharedTowerComponents?.[row[0]])return nodeFor(rowsById.get(extra.sharedTowerComponents[row[0]]));
     const registered=byPath(groups[row[0]]);
     if(registered)return registered;
     if(row[0]==='H0310'||row[0]==='H0311')return child(byName('Tower C'),row[0]==='H0310'?'C1':'C2');
@@ -67,6 +69,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     if(row[0]==='I0140')return byName('OPPO Headquarters');
     const component=componentGroups[row[0]];
     if(component)return child(byName(component[0]),component[1]);
+    if(!name)return;
     if(name.startsWith('招商银行全球总部 ')){
       const segment=name.substring('招商银行全球总部 '.length);
       return child(byName('CMB Headquarters'),segment.startsWith('Main tower')?'Main tower':segment);
@@ -128,7 +131,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     bounds.min.x-=margin;bounds.max.x+=margin;bounds.min.z-=margin;bounds.max.z+=margin;
     define(key,bounds,look(...direction),pad);entry(title,key,null,true);
   }
-  // A group camera and the isolate switch use exactly the same set of nodes.
+  // Group views use the same focus targets as their framing bounds.
   // Site components have different parents in the GLB and stay in their original hierarchy.
   function components(key,title,nodes,direction,pad=1.16){
     nodes=nodes.filter(Boolean);
@@ -169,12 +172,14 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     components('hq-carbon','碳云智能总部 · 双塔与花园连桥',[...nodesFor('B2544','B2749'),carbonBridge],[.05,.25,1]);
     const bridge=components('hq-carbon-bridges','碳云智能总部 · 四条花园连桥',[carbonBridge],[.15,.38,1],1.28);
     bridge.detail='四条花园连桥分为上下两组，高度和曲线依建筑师效果图估算';
-    components('hq-zte','中兴通讯总部 · 主塔、第二栋与深圳潮',nodesFor('B2769','B2768','H0101'),[.98,.56,1]);
+    components('hq-zte','中兴通讯总部 · 总部园区与深圳潮',nodesFor('B2769','H0702','B2768','H0704','H0101'),[.98,.56,1]);
   }
   const towerC=byName('Tower C'),shell=child(towerC,'Shell');
   if(shell){
     const podium=nodesFor('H0410');
+    const arcade=child(child(towerC,'C2'),'West arcade');
     const low=[...podium,...shell.children.filter(n=>boxFor(n).max.y<78)];
+    if(arcade)low.push(arcade);
     components('hq-c-podium','深超总 C 塔 · 裙房与入口花园',low,[.1,.52,1.0],1.16);
     components('hq-c-complex','深超总 C 塔 · C1、C2 与空中鞍桥',[towerC],[.05,.34,1.0]);
   }
@@ -256,7 +261,10 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       define(e.key,bounds,look(-.55,.57,-1),1.26);
       focus[e.key]=n;
     }
-    if(/^人才公园北岸张拉篷/.test(full)&&row[0]!=='B0600'||/^B290[34]$/.test(row[0]))e.directoryOnly=true;
+    // The Baidu recesses can share the east tower entry. In that case the
+    // shared entry still needs its roof label, exactly once.
+    if(/^人才公园北岸张拉篷/.test(full)&&row[0]!=='B0600'||
+       /^B290[34]$/.test(row[0])&&!extra.sharedTowerComponents?.[row[0]])e.directoryOnly=true;
     const locations=anchors[row[0]]||[];
     if(locations.length===1)e.anchor=locations[0];
     if(locations.length>1){
@@ -294,10 +302,9 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
   }
   let chosen=null,busy=false;
   menu.onchange=()=>{
-    const e=byKey.get(menu.value);if(!e)return;
+    const e=byKey.get(menu.value);if(!e){clearSelection();return}
     busy=true;
     try{
-      if(e.node)showGroup(e.node);
       if(e.key.startsWith('building-')){
         const row=e.rows[0];
         selectRow(row);
@@ -315,20 +322,43 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       chosen=e;menu.value=e.key;
     }finally{busy=false}
   };
+  function clearSelection(){
+    menu.value='';chosen=null;delete focus.index;
+    scene.selectBuilding([],null,null);
+    clear();
+  }
+  // Prefer the smallest separately modelled structure, e.g. T07 instead of
+  // all of One Shenzhen Bay. Component groups can be nested in complex views.
+  const owners=new Set([...byNode.keys(),...ids.values()]);
+  scene.focusCandidates=[];
+  for(const n of owners){
+    if(n===focus.campus)continue;
+    const box=boxFor(n);
+    if(box.isEmpty()||box.max.y<4||box.max.x-box.min.x>500||box.max.z-box.min.z>500)continue;
+    const parts=[];
+    function visit(obj){
+      if(obj!==n&&owners.has(obj))return;
+      if(obj.isMesh&&!obj.material.transparent&&obj.geometry.index)parts.push(obj);
+      for(const child of obj.children)visit(child);
+    }
+    visit(n);
+    if(parts.length)scene.focusCandidates.push({n,box,parts});
+  }
   const renderNames=installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look});
   return {
     renderNames,
     selectCode(code){
       const e=byRow.get(code);
-      if(!e){
-        // Unnamed parts can belong to a different display stage as well.
-        const node=ids.get(code);
-        if(node)showGroup(node);
-        return false;
+      if(!e)return false;
+      // A single landmark model may include multiple catalogue footprints.
+      // Keep the requested part's dimensions instead of reusing the first row.
+      if(e.rows[0][0]!==code){
+        selectRow(rowsById.get(code));
+        return true;
       }
       menu.value=e.key;menu.dispatchEvent(new Event('change'));return true;
     },
-    focusMember(key,node){return Boolean(byView.get(key)?.nodes?.includes(node))},
+    clear:clearSelection,
     pick(object){
       for(let node=object;node;node=node.parent){
         const e=byNode.get(node);
@@ -352,20 +382,22 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       if(!m)return;
       set('metricTitle',e.name);set('metricCode',row[0]);
       set('metricPlan',m[0]+' × '+m[1]+' m　·　'+m[2]+' m²');
-      set('metricHeight',row[5]+' m　·　'+m[3]);set('metricExterior',[m[5],m[4]].filter(Boolean).join('。'));
+      set('metricHeight',row[5]+' m　·　'+m[3]);set('metricExterior',[m[5],m[4]].filter(Boolean).join('。').replace(/。+/g,'。'));
       document.getElementById('metricPanel').hidden=false;
     },
     sync(key,selected){
       if(busy)return;
-      // Clearing a stale selected model before the next search keeps the isolation switch truthful.
+      // View changes invalidate the previous per-row camera.
       if(key!=='index'||selected?.[0]!==chosen?.rows[0]?.[0]){delete focus.index;chosen=null}
       const e=key==='index'?byRow.get(selected?.[0]):byView.get(key);
       menu.value=e?.key||'';
     },
-    openProject(key){
-      const e=byView.get(key);
-      if(e?.nodes)e.nodes.forEach(showGroup);
-      else if(e?.node)showGroup(e.node);
+    focusView(key,selected){
+      const indexed=key==='index',row=indexed?selected:null;
+      const entry=indexed?byRow.get(row?.[0]):byView.get(key);
+      const node=indexed?(entry?.node||(row&&nodeFor(row))):(entry?.node||focus[key]);
+      const nodes=key==='campus'?[]:entry?.nodes||(node?[node]:[]);
+      scene.selectBuilding(nodes,row,extra.footprints?.[row?.[0]]);
     }
   };
 }

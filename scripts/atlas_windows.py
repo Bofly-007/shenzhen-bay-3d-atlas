@@ -33,11 +33,11 @@ def unpack(b):
 def loader(html):
     return html[html.index(b'async function u_()'):html.index(b'async function f_()')]
 
-def package(raw,html):
+def package(raw,html,*,release=None,resources=None):
     header,files=unpack(raw)
     current=files['app/index.html'][0]
     match=re.search(rb'<script id="model-data"[^>]*>([a-zA-Z0-9+/=]+)</script>',html)
-    assert match and b'cultureNorth' in html
+    assert match and b'installAtlasRender(e,f)' in html and b'installAtlas2(' in html
     gz=base64.b64decode(match[1],validate=True)
     glb=gzip.decompress(gz)
     assert glb[:4]==b'glTF' and int.from_bytes(glb[8:12],'little')==len(glb)
@@ -46,7 +46,16 @@ def package(raw,html):
     assert main.count(b'model.glb.gz')==1
     info=json.loads(files['app/build-info.json'][0])
     info['model']=dict(bytes=len(glb),gzipBytes=len(gz),sha256=sha256(glb).hexdigest())
+    if release:
+        info['version']=release
     updated={'app/build-info.json':(json.dumps(info,indent=2)+'\n').encode(),'app/model.glb.gz':gz,'app/index.html':main}
+    if release:
+        metadata=json.loads(files['package.json'][0])
+        metadata['version']=release
+        updated['package.json']=(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n').encode()
+    if resources:
+        assert resources.keys() <= files.keys()
+        updated.update(resources)
     payload=bytearray()
     for name,(prior,r) in files.items():
         content=updated.get(name,prior)

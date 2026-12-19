@@ -1,0 +1,227 @@
+{
+  "roadEast": {
+    "southernLinkM2": 3567.42,
+    "photo": "https://www.arcgis.com/home/webmap/viewer.html?center=113.9737,22.5229&level=19&basemap=satellite",
+    "mesh": {
+      "nodes": 9,
+      "meshes": 4,
+      "triangles": 14229,
+      "bytes": 1006656
+    },
+    "estimate": "东口地面辅路、两处顶棚及西口上盖弧形铺装按航片估绘。拍摄日期、道路宽度、标高和小型设施用途未核实。"
+  },
+  "roadFlyover": {
+    "route": {
+      "Golf east": {
+        "length": 426.64,
+        "maxSlope": 0.04951,
+        "clearanceM": 5.84,
+        "supports": 9
+      },
+      "Golf west": {
+        "length": 497.23,
+        "maxSlope": 0.04568,
+        "clearanceM": 5.84,
+        "supports": 8
+      }
+    },
+    "mesh": {
+      "nodes": 5,
+      "meshes": 3,
+      "triangles": 10612,
+      "bytes": 588024
+    },
+    "wayIds": [
+      2315424972,
+      3938988262
+    ],
+    "source": "https://www.arcgis.com/home/webmap/viewer.html?center=113.9597,22.5232&level=19&basemap=satellite",
+    "estimate": "按航片及地图桥梁方向复原两支匝道和桥下通路。坡度、桥宽、净空、标线和桥墩位置为估绘。"
+  },
+  "roadCoast": {
+    "beforeM2": {
+      "bikeOnRoad": 56.229,
+      "walkOnRoad": 9.122
+    },
+    "parking": {
+      "source": "World Imagery 3_2, OFM 1516.1 (5354126700)",
+      "note": "停车区、植树孔及车位线按航片估绘，车位数量未核实。"
+    },
+    "bikeway": {
+      "source": "World Imagery 3_2, 4_2 and OFM 1509.1, 1509.6, 1518.1",
+      "note": "交叉口支路向南转回园路，沿岸骑行道使用同一层原铺面。西侧平台和入口按航片估绘。"
+    },
+    "outlet": {
+      "source": "World Imagery 1_3, OFM 1196.3 (3284162540)",
+      "axisM": 53.04,
+      "trackUncoveredM2": 0.0,
+      "landingOverlapM2": 76.63,
+      "note": "保留沿湖蓝色跑道的跨水斜向，西侧步行带、结构、护栏与两端收口估绘。"
+    },
+    "mesh": {
+      "nodes": 7,
+      "meshes": 5,
+      "triangles": 6479,
+      "bytes": 421812
+    },
+    "afterM2": {
+      "bikeOnRoad": 0.0,
+      "walkOnRoad": 0.0
+    }
+  },
+  "roadAxis": {
+    "treesMoved": 7,
+    "stats": {
+      "nodes": 6,
+      "meshes": 1,
+      "triangles": 31781,
+      "bytes": 2157204
+    },
+    "overlap": {
+      "djiM2": 0.0,
+      "roadM2": 0.0
+    },
+    "components": 1,
+    "trunkArea": 0.0,
+    "largestEntryGap": 0.0,
+    "references": [
+      "https://toutiao.szhome.com/detail/392228.html",
+      "https://www.archiposition.com/items/e6784baa59"
+    ],
+    "estimate": "总图可见斜向与横向联系。修正了西侧断头并接入两侧步道。具体路径、树位、过街宽度和标高为估绘。"
+  },
+  "roadCitic": {
+    "streetWidthM": 8,
+    "streetLengthM": 275,
+    "treeMoves": {
+      "Landscape/Bank courts trees": 59,
+      "Landscape/Shenwan west study/Groves": 0
+    },
+    "stats": {
+      "nodes": 5,
+      "meshes": 2,
+      "triangles": 1425,
+      "bytes": 118732
+    },
+    "roadBreakM": 0.0,
+    "roadTreeOverlap": 0.0,
+    "trailTreeOverlap": 0.0,
+    "walkRoadOverlap": 0.0,
+    "estimate": "按地面规划路三处断面和总部总图重接支路。以建成情景为准。过街、园路、栽植和新旧路面坡度为估绘。",
+    "source": "https://toutiao.szhome.com/detail/392228.html"
+  },
+  "roadLocal": {
+    "geometry": {
+      "nodes": 3,
+      "meshes": 2,
+      "triangles": 2014,
+      "bytes": 128512
+    },
+    "walks": 10,
+    "bridgeEdges": 4,
+    "roadGreenOverlapM2": 0.0,
+    "estimate": "按校区及桥头原路幅重排过街，渠岸及桥两侧按模型水边配准。标线、栏杆与绿岛未实测。"
+  },
+  "roadSport": {
+    "triangles": 25948,
+    "crossings": 2,
+    "piers": 12,
+    "movedTrees": 17,
+    "lowClearance": 5.65,
+    "source": "OpenFreeMap 2323309560, 2556348190, 6104156382 + World Imagery",
+    "estimate": "桥宽、支撑、踏步、出入口和服务通道遮棚按航片和净距估绘。地下内部未建模。"
+  },
+  "sha256": "13f16ede2d8d7952ddadecf4cf3413f2b22c696435eecb57f7f0c1ccaf9d57e0",
+  "triangles": 10175670,
+  "axisOverlap": {
+    "djiM2": 0.0,
+    "roadM2": 0.0
+  },
+  "original": "09cd8910e424d78c620d4ffb5ecb14b7788442bea119ec94b8b5c986f01ca462",
+  "revised": "09cd8910e424d78c620d4ffb5ecb14b7788442bea119ec94b8b5c986f01ca462",
+  "startup": {
+    "view": "all",
+    "inventory": 5654,
+    "meshes": 21082,
+    "lights": 3,
+    "checked": false,
+    "labels": 0,
+    "layers": [
+      "showlabels"
+    ],
+    "hidden": [
+      "Spring field base map"
+    ],
+    "buildings": true,
+    "projects": true
+  },
+  "change": {
+    "count": 214750,
+    "outside": 0,
+    "faded": 28
+  },
+  "archived": [
+    "G0291",
+    "G0333",
+    "G0622",
+    "G0625",
+    "G0626",
+    "G0639",
+    "G0640",
+    "G0665",
+    "G1428"
+  ],
+  "sweep": {
+    "checked": 5663,
+    "active": 5654,
+    "invalid": []
+  },
+  "html": "5798545690fe081f6db93c795a6fea1bb65c1f239fef0384c8c4eddd05b70943",
+  "selected": [
+    {
+      "id": "B2726",
+      "word": "百度国际大厦西塔",
+      "title": "百度国际大厦西塔 · Baidu Headquarters West Tower",
+      "triangles": 8968
+    },
+    {
+      "id": "B2740",
+      "word": "百度国际大厦东塔",
+      "title": "百度国际大厦东塔 · Baidu Headquarters East Tower",
+      "triangles": 14602
+    },
+    {
+      "id": "B2914",
+      "word": "荣超总部中心",
+      "title": "荣超总部中心 · Rongchao Headquarters Tower",
+      "triangles": 8368
+    },
+    {
+      "id": "P0006",
+      "word": "大疆智能航空系统全球总部",
+      "title": "大疆智能航空系统全球总部",
+      "triangles": 13140
+    }
+  ],
+  "portable": {
+    "asar": "a758d1b8c3985fb8c60df7afeed8a57e90dd6d04b7d764af461b4682b1a2ef35",
+    "path": "dist\\SZ_3D-道路复核\\resources\\app.asar",
+    "version": "2.0.3"
+  },
+  "release": {
+    "version": "2.0.4",
+    "packages": {
+      "SZ_3D-Android-2.0.4.apk": {
+        "bytes": 149834189,
+        "sha256": "e46e1f2142c8ebce5c9b63ed4c2c648def56275b12f171963328a31cbda906bf"
+      },
+      "SZ_3D-Setup-2.0.4-x64.exe": {
+        "bytes": 201426614,
+        "sha256": "57df1da7128ad4658e02e731e114f30c6a887786070231d6ef84f51bbd277bd6"
+      }
+    },
+    "windowsAsar": "003c9fc04c0f7221370b9c96e428c209a22d37de67c2ee9431742fda99811430",
+    "viewer": "a65820d045458b1c2047dd35ed0782d662d0b82a9b50b8f38f0b4cc786f6167d",
+    "androidVersionCode": 8
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "items": 5663,
+  "source_dates": {
+    "20260125": 5663
+  },
+  "actions": {
+    "保留原体量": 5180,
+    "补录楼名": 218,
+    "单项修订": 265
+  },
+  "new_labels": 248,
+  "newly_named": 296,
+  "unnamed": 4470,
+  "changed_height": 248,
+  "generic": 3245,
+  "remaining5": 1917
+}

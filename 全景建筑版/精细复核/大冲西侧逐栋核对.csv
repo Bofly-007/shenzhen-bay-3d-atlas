@@ -1,0 +1,7 @@
+﻿编号,方位名称,OSM编号,轮廓交并比,原高度m,估高m,导出最高点m,形体和屋顶估绘,影像,估高数据
+B0691,朗景园南排住宅,489349776,0.98,5,84.1,84.1,连体长楼，南面三处外凸，北侧分段楼梯间及浅色阳台,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1
+B0693,朗景园北侧住宅,533679813,0.98,5,70.7,70.7,双翼短板楼，南侧前后错位，两翼分开布置设备间,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1
+B0692,大冲西侧转角楼,489349775,0.99,5,84.8,84.8,L 形裙楼、东南角方形高塔，裙房西端为屋面设备区,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1
+B0696,大冲西侧南排办公楼,489405930,0.98,5,42.0,42.0,屋面东部长条深色板区，西侧浅色设备架,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1
+B0697,大冲西侧中排办公楼,489405931,0.98,5,46.7,46.7,中东段浅色长顶棚，西端低屋面与设备,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1
+B0698,大冲西侧北排办公楼,489405929,0.99,5,41.4,41.4,东西两段升高，中央下沉屋面及纵长顶棚,"https://www.arcgis.com/home/webmap/viewer.html?center=113.94491,22.54472&level=19&basemap=satellite",https://huggingface.co/datasets/zhu-xlab/GBA.LoD1

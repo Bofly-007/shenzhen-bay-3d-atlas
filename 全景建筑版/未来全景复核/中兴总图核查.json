@@ -1,0 +1,41 @@
+{
+  "H0702": {
+    "roof_groups": 13,
+    "nearest": "B2769",
+    "clearance_m": 6.3,
+    "area_m2": 5010.03
+  },
+  "H0704": {
+    "roof_groups": 14,
+    "nearest": "B2768",
+    "clearance_m": 13.6,
+    "area_m2": 6171.21
+  },
+  "street_m2": 6779.17,
+  "trees": 50,
+  "street_building_overlap_m2": 0.0,
+  "paths_through_buildings_m2": 0.0,
+  "tile": {
+    "nodes": 29,
+    "meshes": 21,
+    "triangles": 16294,
+    "bytes": 1025688
+  },
+  "geometry_tops_m": {
+    "B2769": 199.9,
+    "H0702": 14.25,
+    "B2768": 83.8,
+    "H0704": 14.25,
+    "H0101": 59.8
+  },
+  "estimated_heights": [
+    "H0702",
+    "H0704"
+  ],
+  "replaced_groups": [
+    "Landscape/Shenwan grounds/OPPO east yards",
+    "Landscape/ZTE site works",
+    "Projects/Masterplan/Illustrative offices"
+  ],
+  "source": "https://www.szns.gov.cn/nsqzjj/attachment/1/1754/1754036/13009084.pdf"
+}

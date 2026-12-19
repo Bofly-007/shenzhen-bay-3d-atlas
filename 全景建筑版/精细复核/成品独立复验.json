@@ -1,0 +1,218 @@
+{
+  "previous": {
+    "glb_sha256": "67b1b7a346129bc75bbf374946e589f9789fda92f94a9e386dda11105287ff1a",
+    "glb_bytes": 441214384,
+    "html": {
+      "file_sha256": "b4a7ab772ca7d82d13f39c12560f4f8494a981c7d9d7f141452cfdd0afb75f59",
+      "embedded_glb_sha256": "67b1b7a346129bc75bbf374946e589f9789fda92f94a9e386dda11105287ff1a",
+      "embedded_bytes": 441214384
+    },
+    "html_matches": true,
+    "directory": {
+      "items": 5663,
+      "methods": {
+        "面积分档估高": 2371,
+        "原底图一般渲染值": 1153
+      },
+      "other_methods": 2139,
+      "fallback_items": 3524,
+      "named_fallback": 52
+    },
+    "totals": {
+      "meshes": 3839,
+      "primitives": 14791,
+      "vertices": 15427523,
+      "triangles": 7735185,
+      "zero_area": 172,
+      "tiny_nonzero": 929,
+      "duplicate_indices": 0,
+      "bounds_mismatch": 0
+    },
+    "layers": {
+      "Base": {
+        "meshes": 3,
+        "primitives": 4,
+        "vertices": 76,
+        "triangles": 35,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Landscape": {
+        "meshes": 196,
+        "primitives": 965,
+        "vertices": 6113690,
+        "triangles": 3378366,
+        "zero_area": 36,
+        "tiny_nonzero": 904,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Water": {
+        "meshes": 10,
+        "primitives": 27,
+        "vertices": 24306,
+        "triangles": 17384,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Streets": {
+        "meshes": 25,
+        "primitives": 185,
+        "vertices": 482773,
+        "triangles": 273662,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Buildings": {
+        "meshes": 2370,
+        "primitives": 10941,
+        "vertices": 4935368,
+        "triangles": 2234221,
+        "zero_area": 125,
+        "tiny_nonzero": 14,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Landmarks": {
+        "meshes": 776,
+        "primitives": 1738,
+        "vertices": 1673946,
+        "triangles": 881781,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Projects": {
+        "meshes": 459,
+        "primitives": 931,
+        "vertices": 2197364,
+        "triangles": 949736,
+        "zero_area": 11,
+        "tiny_nonzero": 11,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      }
+    }
+  },
+  "current": {
+    "glb_sha256": "c95a0dcebe4dada686e832c0c20a6eda923e39440d80475882e66dd1a7b6eda0",
+    "glb_bytes": 496585004,
+    "html": {
+      "file_sha256": "4575dec153b79d0552becf8cb4538e1b241e566b6775ed82061e89e224a57404",
+      "embedded_glb_sha256": "c95a0dcebe4dada686e832c0c20a6eda923e39440d80475882e66dd1a7b6eda0",
+      "embedded_bytes": 496585004
+    },
+    "html_matches": true,
+    "directory": {
+      "items": 5663,
+      "methods": {
+        "面积分档估高": 2370,
+        "原底图一般渲染值": 1121
+      },
+      "other_methods": 2172,
+      "fallback_items": 3491,
+      "named_fallback": 52
+    },
+    "totals": {
+      "meshes": 4432,
+      "primitives": 17063,
+      "vertices": 17249198,
+      "triangles": 8862927,
+      "tiny_nonzero": 929,
+      "zero_area": 0,
+      "duplicate_indices": 0,
+      "bounds_mismatch": 0
+    },
+    "layers": {
+      "Base": {
+        "meshes": 3,
+        "primitives": 4,
+        "vertices": 76,
+        "triangles": 35,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Landscape": {
+        "meshes": 210,
+        "primitives": 1020,
+        "vertices": 6404693,
+        "triangles": 3694385,
+        "zero_area": 0,
+        "tiny_nonzero": 904,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Water": {
+        "meshes": 10,
+        "primitives": 27,
+        "vertices": 24306,
+        "triangles": 17384,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Streets": {
+        "meshes": 39,
+        "primitives": 199,
+        "vertices": 866832,
+        "triangles": 535658,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Buildings": {
+        "meshes": 2935,
+        "primitives": 13144,
+        "vertices": 6081981,
+        "triangles": 2783959,
+        "zero_area": 0,
+        "tiny_nonzero": 14,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Landmarks": {
+        "meshes": 776,
+        "primitives": 1738,
+        "vertices": 1673946,
+        "triangles": 881781,
+        "zero_area": 0,
+        "tiny_nonzero": 0,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      },
+      "Projects": {
+        "meshes": 459,
+        "primitives": 931,
+        "vertices": 2197364,
+        "triangles": 949725,
+        "zero_area": 0,
+        "tiny_nonzero": 11,
+        "duplicate_indices": 0,
+        "bounds_mismatch": 0
+      }
+    }
+  },
+  "sports_center": {
+    "path": "Landmarks/Shenzhen Bay Sports Center",
+    "identical": true,
+    "primitives": 42,
+    "meshes": 18,
+    "triangles": 116057,
+    "attributes_indices_sha256": "87d4358f8e5525da1dd1880d6177633878e5e4badf469a1c8e26c1160d9d60c9"
+  },
+  "zero_area_added": 0,
+  "zero_area_removed": 172,
+  "no_longer_in_two_categories": 33,
+  "new_in_two_categories": 0
+}

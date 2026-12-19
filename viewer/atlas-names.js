@@ -75,10 +75,17 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
   function overlaps(a,b){
     return a.left<b.right+4&&a.right>b.left-4&&a.top<b.bottom+3&&a.bottom>b.top-3;
   }
+  const widths=new Map();
+  document.fonts?.addEventListener('loadingdone',()=>widths.clear());
   function place(c,w,h,weight){
     const title=c.record.title, long=w<700?150:211;
-    measure.font=weight+'px "Microsoft YaHei", system-ui, sans-serif';
-    const width=Math.min(long,Math.ceil(measure.measureText(title).width*1.07)+14);
+    const key=weight+'|'+title;
+    let width=widths.get(key);
+    if(width===undefined){
+      measure.font=weight+'px "Microsoft YaHei", system-ui, sans-serif';
+      width=Math.min(long,Math.ceil(measure.measureText(title).width*1.07)+14);
+      widths.set(key,width);
+    }
     const height=w<700?19:21;
     for(const [dx,dy] of offsets){
       const left=Math.round(Math.max(4,Math.min(w-width-4,c.x+dx-width/2)));
@@ -94,7 +101,7 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
       return {box,endX,endY,width};
     }
   }
-  return function renderNames(w,h,camera,current,selected,solo,contextVisible){
+  return function renderNames(w,h,camera,current,selected,contextVisible){
     const chosen=current==='index'?(byView.get(menu.value)||byRow.get(selected?.[0])):byView.get(current);
     const groupMembers=chosen?.nodes||[];
     const selectedNode=chosen?.group?null:chosen?.node;
@@ -107,8 +114,6 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
     const items=[],seen=new Set();let used=0;
     blocks.length=0;
     if(toggle.checked&&!document.body.classList.contains('clean')){
-      const marker=document.getElementById('parcelLocation');
-      if(marker&&!marker.hidden&&marker.textContent)blocks.push(marker.getBoundingClientRect());
       for(const overlay of ui){
         if(overlay.hidden)continue;
         const b=overlay.getBoundingClientRect();
@@ -120,7 +125,7 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
         let member=false;
         if(groupMembers.length)for(let p=entry.node;p;p=p.parent)if(groupMembers.includes(p)){member=true;break}
         const active=entry===chosen||member||Boolean(!entry.anchor&&entry.node&&selectedNode===entry.node);
-        if(solo&&!active||entry.node&&!visible(entry.node)||!entry.node&&!contextVisible)continue;
+        if(entry.node&&!visible(entry.node)||!entry.node&&!contextVisible)continue;
         if(!active&&foreground&&behindTower(point,towardEye,foreground))continue;
         projection.copy(point).project(camera);
         if(Math.abs(projection.z)>1||Math.abs(projection.x)>.997||Math.abs(projection.y)>.997)continue;
@@ -150,17 +155,22 @@ function installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look}) 
         const {box,endX,endY,width}=position,{el,line,dot}=labelElements[used++];
         const {entry,title}=c.record;
         seen.add(title);blocks.push(box);
-        el.dataset.key=entry.key;el.dataset.id=entry.rows[0]?.[0]||'';
-        el.classList.toggle('is-selected',c.active);el.textContent=title;el.title=title;
+        if(el.dataset.key!==entry.key){
+          el.dataset.key=entry.key;el.dataset.id=entry.rows[0]?.[0]||'';
+        }
+        el.classList.toggle('is-selected',c.active);
+        if(el.title!==title){el.textContent=title;el.title=title}
         el.style.left=box.left+'px';el.style.top=box.top+'px';el.style.width=width+'px';
-        el.hidden=false;
-        line.style.display=dot.style.display='';
+        if(el.hidden){el.hidden=false;line.style.display=dot.style.display=''}
         for(const [key,value] of Object.entries({x1:c.x,y1:c.y,x2:endX,y2:endY}))line.setAttribute(key,value);
         dot.setAttribute('cx',c.x);dot.setAttribute('cy',c.y);
       }
     }
     for(let i=used;i<labelElements.length;i++){
-      const {el,line,dot}=labelElements[i];el.hidden=true;line.style.display=dot.style.display='none';
+      const {el,line,dot}=labelElements[i];
+      if(!el.hidden||line.style.display!=='none'){
+        el.hidden=true;line.style.display=dot.style.display='none';
+      }
     }
   };
 }

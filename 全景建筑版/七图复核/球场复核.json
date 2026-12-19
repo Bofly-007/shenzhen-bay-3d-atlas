@@ -1,0 +1,46 @@
+{
+  "legacy_bridge_fragments": 6,
+  "paths": {
+    "M": {
+      "ground_m2": 7349.5,
+      "length_m": 2168.8
+    },
+    "N": {
+      "ground_m2": 4324.0,
+      "length_m": 1275.9
+    }
+  },
+  "trees": {
+    "Landscape/East bank ponds/Tree belts": {
+      "previous": 2177,
+      "conflicts_resolved": 92,
+      "retained": 2085
+    },
+    "Landscape/Riverside fairways/Shelter belts": {
+      "previous": 601,
+      "conflicts_resolved": 10,
+      "retained": 591
+    }
+  },
+  "pond_change_m2": [
+    1444.2,
+    522.2
+  ],
+  "source": [
+    "https://www.arcgis.com/home/webmap/viewer.html?center=113.9557,22.5396&level=18&basemap=satellite",
+    "https://www.arcgis.com/home/webmap/viewer.html?center=113.9581,22.5462&level=18&basemap=satellite"
+  ],
+  "controls": "OpenFreeMap 20261115_080022_pt 5834437110 and 5641727050, © OpenStreetMap contributors. Estimated approaches, vegetation and deck dimensions.",
+  "geometry": {
+    "nodes": 12,
+    "meshes": 9,
+    "triangles": 59980,
+    "bytes": 3654688
+  },
+  "verification": {
+    "tested_bridges": 8,
+    "legacy_footway_water_m2": 0.0,
+    "cart_path_water_m2": 0.0,
+    "centre_and_north_deck_networks": "one connected surface per course within 2 mm"
+  }
+}

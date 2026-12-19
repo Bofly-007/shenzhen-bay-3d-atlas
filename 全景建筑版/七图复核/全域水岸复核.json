@@ -1,0 +1,48 @@
+{
+  "source": "OpenFreeMap 20261115_080022_pt, © OpenStreetMap contributors",
+  "water_m2": 10193893.4,
+  "bridge_features_and_parts": 186,
+  "before": {
+    "projected_triangles": 555256,
+    "rows": 403,
+    "types": {
+      "下层地表或湿地": 138,
+      "图源有桥线": 104,
+      "窄渠交叉，桥涵形式待核": 27,
+      "码头岸台或栈道": 5,
+      "已建桥面图层": 65,
+      "非桥岸缘待核": 14,
+      "岸边绿地或底铺退让": 26,
+      "道路附属铺地": 24
+    }
+  },
+  "bank_retreat_m2": {
+    "Landscape/Bay neighbourhoods/Coastal woods": 3.71,
+    "Landscape/Northern inlet/Meadows": 13.679,
+    "Landscape/Bayfront walks/Shelter belts": 114.931,
+    "Landscape/Shenwan grounds/West coast": 2.334,
+    "Landscape/OCT Harbour/Forecourts": 808.282,
+    "Landscape/OCT Harbour/Banks": 799.271,
+    "Landscape/OCT Harbour/Reeds": 15.602
+  },
+  "trees": {
+    "pairs_checked": 2515,
+    "wet": 9,
+    "including_bank_clearance": 10
+  },
+  "connections": {
+    "mapped_lines": 176,
+    "repairs": 7
+  },
+  "geometry": {
+    "nodes": 18,
+    "meshes": 14,
+    "triangles": 3827,
+    "bytes": 244584
+  },
+  "verification": {
+    "retreated_bank_water_m2": 0.0,
+    "remaining_wet_oct_trunks": 0,
+    "checked_links": 7
+  }
+}

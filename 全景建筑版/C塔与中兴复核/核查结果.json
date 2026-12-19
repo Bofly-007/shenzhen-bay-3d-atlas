@@ -1,0 +1,30 @@
+{
+  "west_arcade": {
+    "legacy_blades_remaining": 0,
+    "road_overlap_m2": 0.0,
+    "neighbour_overlap_m2": 0,
+    "garden_access_overlap_m2": 0.0
+  },
+  "zte": {
+    "work_areas": 5,
+    "stacks": 29,
+    "trees": 37,
+    "road_m2": 5428,
+    "encroachment_m2": 0.0,
+    "blocked_lanes_m2": 0.0
+  },
+  "tile": {
+    "nodes": 49,
+    "meshes": 37,
+    "triangles": 156260,
+    "bytes": 9317876
+  },
+  "heights_m": {
+    "B2769": 215.0,
+    "B2768": 83.8,
+    "H0101": 59.9,
+    "H0311": 336.0,
+    "H0310": 400.0,
+    "H0410": 16.85
+  }
+}

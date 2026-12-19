@@ -1,0 +1,69 @@
+{
+  "source": "OpenFreeMap 20261115_080022_pt / OpenMapTiles, © OpenStreetMap contributors, ODbL 1.0",
+  "transport_parts": 8384,
+  "green_parts": 697,
+  "mapped_walk_areas": 74,
+  "layer_areas_m2": {
+    "路面接续": 56313.5,
+    "步道接续": 41757.8,
+    "路缘": 143951.2,
+    "临街绿带": 657177.3,
+    "灌木带": 58173.7,
+    "种植边界": 2689.3,
+    "临街林缘": 453621.2,
+    "园地": 68022.7,
+    "步行区": 98962.8,
+    "步行区边缘": 5229.6,
+    "在建道路方案": 12467.7,
+    "骑行接续": 243.4,
+    "花圃": 40677.0,
+    "公交专道": 1555.3
+  },
+  "geometry": {
+    "nodes": 16,
+    "meshes": 14,
+    "triangles": 261996,
+    "bytes": 12199104
+  },
+  "audit": {
+    "主支路与公交": {
+      "lines": 3349,
+      "samples": 322902,
+      "length_m": 481776.5,
+      "uncovered_before_m": 19448.5,
+      "uncovered_after_m": 4929.2,
+      "fully_repaired": 206,
+      "remaining_probes": {
+        "未归因": 0,
+        "人行铺地": 31,
+        "建筑边界": 107,
+        "水岸或滨水慢行": 9,
+        "运动场": 27,
+        "树干退让": 0,
+        "已建步行面": 32,
+        "校园草坪待核": 0,
+        "专项模型或下沉入口": 3103
+      }
+    },
+    "步道与骑行": {
+      "lines": 3866,
+      "samples": 207766,
+      "length_m": 308625.7,
+      "uncovered_before_m": 20558.8,
+      "uncovered_after_m": 17767.3,
+      "fully_repaired": 495,
+      "remaining_probes": {
+        "未归因": 0,
+        "人行铺地": 84,
+        "建筑边界": 100,
+        "水岸或滨水慢行": 4686,
+        "运动场": 1,
+        "树干退让": 0,
+        "已建步行面": 0,
+        "校园草坪待核": 10,
+        "专项模型或下沉入口": 7088
+      }
+    }
+  },
+  "generic_tree_road_conflicts": 72
+}

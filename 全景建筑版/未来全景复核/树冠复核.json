@@ -1,0 +1,55 @@
+{
+  "legacy_count": 60771,
+  "new_count": 21541,
+  "regions": {
+    "草地": 157,
+    "林地": 215,
+    "湿地": 11,
+    "高校": 4,
+    "学校": 27,
+    "医院": 6,
+    "商业": 121,
+    "工业": 13,
+    "幼儿园": 23,
+    "住宅": 175,
+    "零售": 13,
+    "公交场站": 8
+  },
+  "zone_counts": {
+    "南山西部": 3151,
+    "后海与高新区": 2073,
+    "大沙河两岸": 2041,
+    "深超总与白石洲": 1609,
+    "华侨城": 6572,
+    "东部与滨海": 6095
+  },
+  "clearance_conflicts": {
+    "建筑与规划轮廓": 0,
+    "道路和高架": 0,
+    "水域": 0,
+    "步道铺地与运动场": 0
+  },
+  "textures": [
+    "Park lawns",
+    "Tidal margins",
+    "Urban paving use_bus_station",
+    "Urban paving use_commercial",
+    "Urban paving use_hospital",
+    "Urban paving use_industrial",
+    "Urban paving use_kindergarten",
+    "Urban paving use_residential",
+    "Urban paving use_retail",
+    "Urban paving use_school",
+    "Urban paving use_university",
+    "Woodland floor"
+  ],
+  "bounds": [
+    -2750,
+    -1230,
+    5800,
+    3100
+  ],
+  "sample_m": 2,
+  "source_pixel_m": 10,
+  "credit": "Contains modified Copernicus Sentinel data (2026). Canopy selection and ground shading based on classified vegetation. Tree height and location are illustrative."
+}

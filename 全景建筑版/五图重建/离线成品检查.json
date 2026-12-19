@@ -1,0 +1,43 @@
+{
+  "startup": {
+    "view": "all",
+    "inventory": 5654,
+    "meshes": 21000,
+    "lights": 3,
+    "checked": false,
+    "labels": 0,
+    "layers": [
+      "showlabels"
+    ],
+    "hidden": [
+      "Spring field base map"
+    ],
+    "buildings": true,
+    "projects": true
+  },
+  "change": {
+    "count": 239664,
+    "outside": 0,
+    "faded": 20
+  },
+  "archived": [
+    "G0291",
+    "G0333",
+    "G0622",
+    "G0625",
+    "G0626",
+    "G0639",
+    "G0640",
+    "G0665",
+    "G1428"
+  ],
+  "sweep": {
+    "checked": 5663,
+    "active": 5654,
+    "invalid": []
+  },
+  "groups": 339,
+  "missing_names": 186,
+  "five_metres": 37,
+  "hash": "d108f1d41c4d0052c1285af28276b9ef643e3998e54003730673e16c8523f773"
+}
