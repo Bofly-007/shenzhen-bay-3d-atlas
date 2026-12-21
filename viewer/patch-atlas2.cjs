@@ -40,7 +40,7 @@ module.exports=function patch2(page,replaceOnce){
     replaceSpan('selectRow:nt,solo:Oe,searchAliases:ct,','if(Object.assign(Yr,{findBuilding:',
       'selectRow:nt,searchAliases:ct,extra:u.parser.json.extras,scene:e,clear:()=>{K=null;if(wt)wt.visible=false;pe("#metricPanel").hidden=true;b=true}});'+
       'e.focusRay=new to;installAtlas2({scene:e,model:f,renderer:t,sun:l,fill:c,dirty:()=>{b=true},extra:u.parser.json.extras,api:Yr});');
-    replace('pe("#metricClose").onclick=()=>{pe("#metricPanel").hidden=!0}','pe("#metricClose").onclick=directory.clear');
+    replace('pe("#metricClose").onclick=()=>{pe("#metricPanel").hidden=!0}','pe("#metricClose").onclick=directory.hideInfo');
     replace('if(!/buildings|landmarks|projects/.test(st))return;if(directory.pick(ft.object))',
       'if(directory.pick(ft.object))');
     replace('if(st.includes("towerc"))','if(!/buildings|landmarks|projects/.test(st))return;if(st.includes("towerc"))');

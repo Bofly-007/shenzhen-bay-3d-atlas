@@ -21,7 +21,8 @@ function patchMetricDirectory(page){
     return input.slice(0,first)+next+input.slice(first+needle.length);
   }
   const upgraded=page.includes('id="atlas2Controls" role="group"');
-  const source=['atlas-names.js','place-directory.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')).join('\n');
+  const source=['atlas-names.js','place-directory.js','building-search.js']
+    .map(file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^export /m,'')).join('\n');
   const script='<script id="building-directory-source">\n'+source+'\n</script>';
   const existing=/<script id="building-directory-source">[\s\S]*?<\/script>/;
   if(existing.test(page))page=page.replace(existing,()=>script);
@@ -34,35 +35,6 @@ function patchMetricDirectory(page){
   // the provenance beside the dimensions, including conceptual heights.
   const closeMetrics='D!=="index"&&(pe("#metricPanel").hidden=!0)';
   page=replaceOnce(page,closeMetrics,closeMetrics+',directory?.describe(D)');
-  // The original brand lookup lists only occupied ByteDance offices. The
-  // Shenzhen second headquarters has its own official site and project ID.
-  const brandGuard='Ue=Ie&&[';
-  page=replaceOnce(page,brandGuard,'Ue=[');
-  const firstResult='j.replaceChildren();for(let[je,Pe]of[...Ee.map(';
-  const headquartersResult=`j.replaceChildren();
-    const douyinQuery = Ue && (de === '抖音' || de === 'douyin');
-    const headquarters = douyinQuery && oe.find(row => row[0] === 'P0007');
-    if (headquarters) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = headquarters[1] + '（建成情景）　' + headquarters[0];
-      button.onclick = () => {
-        const item = It.querySelector('option[data-ids~="P0007"]');
-        if (item) {
-          It.value = item.value;
-          It.dispatchEvent(new Event('change'));
-        } else nt(headquarters);
-        bt();
-      };
-      j.append(button);
-    }
-    for(let[je,Pe]of[...Ee.map(`;
-  page=replaceOnce(page,firstResult,headquartersResult);
-  const endLookup=')};pe("#lookupBar").hidden=!1;';
-  page=replaceOnce(page,endLookup,`);
-    if (headquarters) pe("#lookupNote").textContent =
-      '抖音深圳第二总部为在建项目，模型展示公布的建成方案。其余结果为字节跳动关联办公地点。';
-    };pe("#lookupBar").hidden=!1;`);
   const before='if(Object.assign(Yr,{findBuilding:';
   const params='menu:It,rows:oe,metrics:Re,model:f,pins:ee,spec:O,focus:x,boxFor:M,define:Z,look:(a=.62,b=.48,c=1)=>He(a,b,c).normalize(),view:Ae,selectRow:nt,solo:Oe,searchAliases:ct,showGroup(node){for(let p=node;p;p=p.parent){if(p===P){P.visible=true;pe("#showbuildings").checked=true}if(p===T){T.visible=true;pe("#showprojects").checked=true}}}';
   page=replaceOnce(page,before,'const directory=installBuildingDirectory({'+params+'});'+before);
@@ -101,8 +73,6 @@ function patchMetricDirectory(page){
   // Keep members from different GLB branches visible together in group isolation.
   const isolated='if(De===j||directory.focusMember(We,De)){de=!0;break}';
   if(!page.includes(isolated))page=replaceOnce(page,'if(De===j){de=!0;break}',isolated);
-  const selectFromIndex='directory.selectCode($e[0])||nt($e)';
-  if(!page.includes(selectFromIndex))page=replaceOnce(page,'()=>nt($e)])])','()=>('+selectFromIndex+')])])');
   if(!page.includes('findBuilding:D=>directory.selectCode(D)'))
     page=replaceOnce(page,'findBuilding:D=>nt(et.get(D))','findBuilding:D=>directory.selectCode(D)||nt(et.get(D))');
   // Keep park paths visible when unattributed illustrative offices are off.
@@ -114,10 +84,24 @@ function patchMetricDirectory(page){
   }
   page=patchAtlasShadows(page,replaceOnce);
   page=require('./patch-atlas2.cjs')(page,replaceOnce);
+  // Replace the old inline lookup as a unit. Subsequent builds only need to
+  // refresh building-search.js, including when rebuilding an existing preview.
+  const lookup='if(oe.length)installBuildingSearch({rows:oe,aliases:ct,spec:O,street:Ie,host:i,'+
+    'view:Ae,select:row=>directory.selectCode(row[0])||nt(row),nameFor:row=>directory.lookupName(row),close:bt,closePanels:Kr});';
+  if(!page.includes(lookup)){
+    const begin=page.indexOf('if(oe.length){let ie=function(){let de=D.value.trim().toLowerCase()');
+    const endMarker='pe("#layer").addEventListener("click",bt)}';
+    const end=page.indexOf(endMarker,begin);
+    if(begin<0||end<0)throw Error('Cannot locate the metric search controls');
+    page=replaceOnce(page,page.slice(begin,end+endMarker.length),lookup);
+  }
+  page=page.replace('pe("#metricClose").onclick=directory.clear','pe("#metricClose").onclick=directory.hideInfo');
+  page=page.replace(/(<button id="metricClose"[^>]*aria-label=")[^"]*"/, '$1收起建筑详情"');
+  page=page.replace('<output id="lookupNote">','<output id="lookupNote" aria-live="polite">');
   const mark=fs.readFileSync(path.join(__dirname,'../design/icons/atlas.svg')).toString('base64');
   const icon='<link id="atlas-icon" rel="icon" href="data:image/svg+xml;base64,'+mark+'">';
   if(page.includes('id="atlas-icon"'))page=page.replace(/<link id="atlas-icon"[^>]+>/,()=>icon);
   else page=replaceOnce(page,'</head>',icon+'\n</head>');
-  return require('./patch-render.cjs')(page);
+  return require('./patch-lens.cjs')(require('./patch-render.cjs')(page));
 }
 module.exports={patchMetricDirectory};

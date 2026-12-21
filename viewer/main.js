@@ -1,9 +1,11 @@
+import {createAtlasLens} from './atlas-lens.js';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {createIcons, Info, Waves, Maximize, Building2, Landmark, Plus, Minus, Layers, RotateCcw,Search} from 'lucide';
 import {createAtlasShadowUpdater} from './atlas-shadow.js';
+import {installBuildingSearch} from './building-search.js';
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const v=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -168,9 +170,11 @@ async function main(){
   let current='bay',mouseView=false,dirty=true,animation=null,lastWidth=0,lastHeight=0,extent=3400;
   const target=controls.target,defaultDist=14000;
   const viewport=()=>({w:host.clientWidth,h:host.clientHeight});
+  const lens=api.lens=createAtlasLens(camera,target,THREE.PerspectiveCamera,v);
   function config(key){
     let {box:b,direction:d,pad}=spec[key]||spec.bay;
     const {w,h}=viewport(),aspect=w/h;
+    const shot=lens.pose(key,aspect);if(shot)return shot;
     if(key==='bay'&&aspect<.8){b=box(-800,0,-1140,2770,430,450);d=v(1.26,1.07,.39).normalize();pad=.97}
     const c=b.getCenter(v()),right=v(0,1,0).cross(d).normalize(),up=d.clone().cross(right);
     let xmax=0,ymax=0;for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const off=v(x,y,z).sub(c);xmax=Math.max(xmax,Math.abs(off.dot(right)));ymax=Math.max(ymax,Math.abs(off.dot(up)))}
@@ -180,7 +184,7 @@ async function main(){
     return {c,d:d.clone(),extent:Math.max(span,['towerbase','index'].includes(key)?60:200)};
   }
   function projection(){const {w,h}=viewport(),a=w/h;camera.left=-extent*a/2;camera.right=extent*a/2;camera.top=extent/2;camera.bottom=-extent/2;camera.updateProjectionMatrix()}
-  function applyPose(c,d,e){extent=e;camera.zoom=1;projection();target.copy(c);camera.position.copy(c).addScaledVector(d,defaultDist);camera.lookAt(c);controls.update();dirty=true}
+  function applyPose(c,d,e,inv=0){lens.inverse=inv;extent=e;camera.zoom=1;projection();target.copy(c);camera.position.copy(c).addScaledVector(d,defaultDist);camera.lookAt(c);controls.update();dirty=true}
   function changeView(key,immediate=false){
     if(!spec[key])key='bay';const goal=config(key);mouseView=false;current=key;api.view=key;
     isolate(false);
@@ -191,8 +195,8 @@ async function main(){
     if(menu)menu.value=Array.from(menu.options).some(o=>o.value===key)?key:'';
     for(const b of $$('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===parentView));
     closePanels();
-    if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches){animation=null;applyPose(goal.c,goal.d,goal.extent)}
-    else{animation={from:target.clone(),dir:camera.position.clone().sub(target).normalize(),startExtent:extent/camera.zoom,to:goal,stamp:performance.now()};dirty=true}
+    if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches){animation=null;applyPose(goal.c,goal.d,goal.extent,goal.inverse)}
+    else{animation={from:target.clone(),dir:camera.position.clone().sub(target).normalize(),startExtent:extent/camera.zoom,startInv:lens.inverse,to:goal,stamp:performance.now()};dirty=true}
   }
   function zoom(f){animation=null;camera.zoom=clamp(camera.zoom*f,.05,70);camera.updateProjectionMatrix();controls.update();mouseView=true;dirty=true}
   $('#in').onclick=()=>zoom(1.3);$('#out').onclick=()=>zoom(1/1.3);$('#reset').onclick=()=>changeView('bay');$('#fitAll').onclick=()=>changeView('all');
@@ -217,6 +221,7 @@ async function main(){
     for(let i=0;i<28;i++){const el=document.createElement('button');el.type='button';el.className='mapname';el.hidden=true;el.onclick=()=>lookup(byId.get(el.dataset.id));$('#labels').append(el);labelPool.push(el)}
   }
   function mapLabels(w,h,occupied){
+    const camera=lens.active;
     let used=0;
     if(street&&activeNames()&&!soloActive){
       const items=[],span=(camera.top-camera.bottom)/camera.zoom,isMobile=w<700,seen=new Set();
@@ -248,6 +253,7 @@ async function main(){
     for(let j=used;j<labelPool.length;j++)labelPool[j].hidden=true;
   }
   function overlays(w,h){
+    const camera=lens.active;
     const list=[],occupied=[];
     $('#projectState').hidden=!(projectNode?.visible&&(['super','oppo','bank','banknorth'].includes(current)||current.startsWith('project')));
     for(const p of pins){
@@ -271,9 +277,9 @@ async function main(){
     const {w,h}=viewport();if(w!==lastWidth||h!==lastHeight){lastWidth=w;lastHeight=h;renderer.setSize(w,h,false);if(mouseView){projection();dirty=true}else changeView(current,true)}
     if(animation){const t=clamp((ts-animation.stamp)/680,0,1),s=t*t*(3-2*t),g=animation.to;
       const c=animation.from.clone().lerp(g.c,s),d=animation.dir.clone().lerp(g.d,s).normalize(),e=Math.exp(Math.log(animation.startExtent)*(1-s)+Math.log(g.extent)*s);
-      applyPose(c,d,e);if(t>=1)animation=null;
+      applyPose(c,d,e,animation.startInv*(1-s)+(g.inverse||0)*s);if(t>=1)animation=null;
     }
-    if(dirty){camera.updateMatrixWorld();updateAtlasShadow();renderer.render(scene,camera);overlays(w,h);dirty=false;api.frames++}
+    if(dirty){camera.updateMatrixWorld();updateAtlasShadow();renderer.render(scene,lens.update());overlays(w,h);dirty=false;api.frames++}
     requestAnimationFrame(frame);
   }
   let highlight=null;
@@ -288,21 +294,8 @@ async function main(){
     closeLookup();return true;
   }
   function closeLookup(){$('#lookupBox').hidden=true;$('#lookupToggle').setAttribute('aria-expanded','false')}
-  if(cityRows.length){
-    $('#lookupBar').hidden=false;
-    const inp=$('#lookupText'),list=$('#lookupResults');
-    function search(){
-      const q=inp.value.trim().toLowerCase(),commands=pinAliases.filter(([title,key])=>spec[key]&&(!q||title.toLowerCase().includes(q)));
-      const brand=street&&['飞书','抖音','lark','douyin'].includes(q), insurance=street&&/大家财险|大家金融|大家保险/.test(q);
-      const rows=cityRows.filter(r=>brand?['B2094','B2920'].includes(r[0]):insurance?['B2921','B2083'].includes(r[0]):q?(r[0]+' '+r[1]+' '+r[2]).toLowerCase().includes(q):!!r[1]);list.replaceChildren();
-      for(const [label,cb] of [...commands.map(([s,k])=>[s,()=>{changeView(k);closeLookup()}]),...rows.slice(0,24).map(r=>[(brand?'关联品牌 · ':'')+(r[1]||r[2])+'　'+r[0],()=>lookup(r)])]){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=cb;list.append(b)}
-      $('#lookupNote').textContent=q?(rows.length+' 个地图部件，'+commands.length+' 个地标视角'):cityRows.length+' 个地图部件';
-      if(brand)$('#lookupNote').textContent='关联品牌：字节跳动办公地点。没有独立楼址的核实记录。';
-    }
-    $('#lookupToggle').onclick=()=>{let on=$('#lookupBox').hidden;if(!on){closeLookup();return}closePanels();$('#lookupBox').hidden=false;$('#lookupToggle').setAttribute('aria-expanded','true');search();inp.focus()};
-    inp.oninput=search;inp.onkeydown=e=>{if(e.key==='Enter')list.firstElementChild?.click();if(e.key==='Escape')closeLookup()};
-    host.addEventListener('pointerdown',closeLookup);$('#info').addEventListener('click',closeLookup);$('#layer').addEventListener('click',closeLookup);
-  }
+  if(cityRows.length)installBuildingSearch({rows:cityRows,aliases:pinAliases,spec,street,host,
+    view:changeView,select:lookup,close:closeLookup,closePanels});
   Object.assign(api,{findBuilding:id=>lookup(byId.get(id)),viewTo:(key,immediate=true)=>changeView(key,immediate), clean:on=>{document.body.classList.toggle('clean',on);dirty=true},stats:()=>({meshes,triangles,inventory:cityRows.length,groups:model.children.map(n=>n.name),presets:Object.keys(spec),zoom:camera.zoom,extent,center:target.toArray(),calls:renderer.info.render.calls,renderedTriangles:renderer.info.render.triangles,projects:projectNode?.visible,buildings:buildingNode?.visible}), renderer,camera,scene,controls});
   changeView(opts.get('view')||(street?'houhai':cityRows.length?'lakesky':spec.mall?'houhai':'bay'),true);$('#status').hidden=true;api.ready=true;requestAnimationFrame(frame);
 }

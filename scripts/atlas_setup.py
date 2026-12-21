@@ -15,7 +15,7 @@ from PIL import Image
 
 from atlas_windows import ROOT, HTML, PORTABLE, package, unpack
 
-VERSION = '2.0.4'
+VERSION = '2.0.6'
 WORK = ROOT / 'dist' / ('win-' + VERSION)
 ICONS = ROOT / 'design/icons'
 

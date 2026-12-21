@@ -241,6 +241,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
   const projectCodes=new Set(['B0823','B0825','B0826','B2749','B2544','B2769','B2768','H0101','H0300','H0301','H0302','H0310','H0311']);
   const angles={B0825:[-.23,.34,1],B0826:[.20,.34,1],B0823:[-.63,.69,1],B2749:[-.62,.32,1],
     B2544:[-.58,.30,1],B2769:[.65,.29,1],B2768:[.65,.46,1],H0101:[.14,.25,1],H0310:[.4,.29,1],H0311:[-.45,.29,1]};
+  angles.B1980=[-1,.38,.66];
   angles.B0477=[.74,.27,-1];
   angles.B2912=[.48,.21,1];
   angles.I0614=[1,.18,-.57];
@@ -258,7 +259,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     if(row[0]==='B2761'&&n){
       const bounds=boxFor(n).clone();
       bounds.max.y+=48;
-      define(e.key,bounds,look(-.55,.57,-1),1.26);
+      define(e.key,bounds,look(1,.42,.29),1.26);
       focus[e.key]=n;
     }
     // The Baidu recesses can share the east tower entry. In that case the
@@ -301,6 +302,24 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
     menu.append(g);
   }
   let chosen=null,busy=false;
+  // The inspector is independent of the selected mesh and the camera. Some
+  // hits (unnamed footprints and shared parts) do not have a menu entry.
+  const metricPanel=document.getElementById('metricPanel');
+  const compact=matchMedia('(max-width:699px), (max-height:500px) and (pointer:coarse)');
+  let detailsKey=null,collapsed=false;
+  const actionDock=document.createElement('div');
+  actionDock.id='metricSelectionActions';actionDock.className='ui';actionDock.hidden=true;
+  actionDock.setAttribute('role','group');actionDock.setAttribute('aria-label','当前选中的建筑');
+  const restoreInfo=document.createElement('button');restoreInfo.type='button';restoreInfo.id='metricRestoreInfo';restoreInfo.textContent='查看详情';
+  restoreInfo.setAttribute('aria-controls','metricPanel');
+  const endSelection=document.createElement('button');endSelection.type='button';endSelection.id='metricClearSelection';endSelection.textContent='取消选楼';
+  endSelection.title='取消选中并恢复周边建筑显示';
+  actionDock.append(restoreInfo,endSelection);document.body.append(actionDock);
+  compact.addEventListener('change',()=>{
+    if(detailsKey){collapsed=compact.matches;setDetails(detailsKey,true)}
+  });
+  restoreInfo.addEventListener('click',showInfo);
+  endSelection.addEventListener('click',clearSelection);
   menu.onchange=()=>{
     const e=byKey.get(menu.value);if(!e){clearSelection();return}
     busy=true;
@@ -310,7 +329,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
         selectRow(row);
         // Keep the registered component suffix in the inspector: the short
         // map label can refer to several distinct parts of the same address.
-        if(projectRows.has(row[0]))document.getElementById('metricTitle').textContent=e.name;
+        if(projectRows.has(row[0])||componentGroups[row[0]])document.getElementById('metricTitle').textContent=e.name;
         if(e.anchor&&anchors[row[0]]?.length>1){
           define('index',addressBox(e.anchor,row),look(.30,.85,1),1.55);view('index',true);
           document.getElementById('metricTitle').textContent=e.name+'（共用建筑轮廓）';
@@ -319,11 +338,32 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       }else{
         view(e.key,true);
       }
-      chosen=e;menu.value=e.key;
+      chosen=e;
+      menu.value=e.key;
     }finally{busy=false}
   };
+  function setDetails(key,force=false){
+    // A resize may reapply the same view. Keep the user's open/closed state.
+    if(force||key!==detailsKey){
+      detailsKey=key;collapsed=compact.matches;
+      metricPanel.scrollTop=0;
+    }
+    metricPanel.hidden=!key||collapsed;
+    actionDock.hidden=!key||!collapsed;
+  }
+  function showInfo(event){
+    if(!detailsKey)return;
+    collapsed=false;setDetails(detailsKey);
+    if(event?.detail===0)document.getElementById('metricClose').focus({preventScroll:true});
+  }
+  function hideInfo(event){
+    if(!detailsKey)return;
+    collapsed=true;setDetails(detailsKey);
+    if(event?.detail===0)restoreInfo.focus({preventScroll:true});
+  }
   function clearSelection(){
     menu.value='';chosen=null;delete focus.index;
+    setDetails(null);
     scene.selectBuilding([],null,null);
     clear();
   }
@@ -347,6 +387,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
   const renderNames=installAtlasNames({entries,pins,byNode,byView,byRow,menu,boxFor,look});
   return {
     renderNames,
+    lookupName(row){return componentGroups[row[0]]?.[2]||row[1]},
     selectCode(code){
       const e=byRow.get(code);
       if(!e)return false;
@@ -359,6 +400,8 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       menu.value=e.key;menu.dispatchEvent(new Event('change'));return true;
     },
     clear:clearSelection,
+    hideInfo,
+    showInfo,
     pick(object){
       for(let node=object;node;node=node.parent){
         const e=byNode.get(node);
@@ -367,6 +410,7 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
       return false;
     },
     describe(key){
+      if(key==='index')return; // nt() populates individual rows; sync() presents them.
       const e=byView.get(key),row=e?.rows?.[0],m=metrics?.[row?.[0]];
       const set=(id,text)=>{document.getElementById(id).textContent=text};
       if(e?.nodes?.length&&(/podium|bridges/.test(key))){
@@ -377,15 +421,16 @@ function installBuildingDirectory({menu,rows,metrics,groups={},anchors={},model,
         set('metricPlan',spans.x.toFixed(1)+' × '+spans.z.toFixed(1)+' m　·　模型东西和南北包络');
         set('metricHeight',bounds.min.y.toFixed(1)+' – '+bounds.max.y.toFixed(1)+' m　·　模型部件标高');
         set('metricExterior',e.detail||'视图范围为所选裙房构件，尺寸按模型外轮廓计算');
-        document.getElementById('metricPanel').hidden=false;return;
+        setDetails(key);return;
       }
-      if(!m)return;
+      if(!m){setDetails(null);return}
       set('metricTitle',e.name);set('metricCode',row[0]);
       set('metricPlan',m[0]+' × '+m[1]+' m　·　'+m[2]+' m²');
       set('metricHeight',row[5]+' m　·　'+m[3]);set('metricExterior',[m[5],m[4]].filter(Boolean).join('。').replace(/。+/g,'。'));
-      document.getElementById('metricPanel').hidden=false;
+      setDetails(key);
     },
     sync(key,selected){
+      if(key==='index')setDetails(metrics?.[selected?.[0]]?'index:'+selected[0]:null);
       if(busy)return;
       // View changes invalidate the previous per-row camera.
       if(key!=='index'||selected?.[0]!==chosen?.rows[0]?.[0]){delete focus.index;chosen=null}

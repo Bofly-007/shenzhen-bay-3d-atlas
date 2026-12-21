@@ -1,4 +1,4 @@
-"""Build offline Android assets from the current panorama using the signed 2.0.3 shell."""
+"""Build offline Android assets from the current panorama and a pinned signed host."""
 import base64
 import gzip
 from hashlib import sha256
@@ -8,14 +8,17 @@ import re
 import struct
 from atlas_windows import ROOT, HTML, loader
 
-VERSION = '2.0.4'
-CODE = 8
+VERSION = '2.0.6'
+CODE = 10
 WORK = ROOT / 'dist' / ('mobile-' + VERSION)
-SHELL = ROOT.parent / 'SZ_3D-Android-2.0.3.apk'
-SHELL_HASH = 'b5c8d5dd2da6b607d0606b7eed7470fd34068a799223f1a4ea9d9fe39482e6a3'
+# Advance the host only after separately signing and checking the new release.
+# Do not write unsigned or aligned builds over this file.
+SHELL_VERSION, SHELL_CODE = '2.0.6', 10
+SHELL = ROOT.parent / f'SZ_3D-Android-{SHELL_VERSION}.apk'
+SHELL_HASH = 'e56420fcc3d1668ae47483edf34c49e640f8d65ee8bdd6cf9422b1503371a94d'
 
 
-def manifest(data, *, source_version='2.0.3', source_code=7, version=VERSION, code=CODE):
+def manifest(data, *, source_version=SHELL_VERSION, source_code=SHELL_CODE, version=VERSION, code=CODE):
     # Equal-length UTF-16 replacements keep the Android binary XML string
     # pool intact. Match versionCode by resource ID in the manifest element.
     old, new = (v.encode('utf-16le') for v in (source_version, version))
@@ -44,7 +47,7 @@ def manifest(data, *, source_version='2.0.3', source_code=7, version=VERSION, co
     return m
 
 
-def assets(original, *, source_version='2.0.3', source_code=7, version=VERSION, code=CODE):
+def assets(original, *, source_version=SHELL_VERSION, source_code=SHELL_CODE, version=VERSION, code=CODE):
     html = (ROOT/HTML).read_bytes()
     match = re.search(rb'<script id="model-data"[^>]*>([A-Za-z0-9+/=]+)</script>', html)
     assert match and b'installAtlasRender(e,f)' in html and b'installAtlas2(' in html
